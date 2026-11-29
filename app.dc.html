@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <button type="button" onClick="{{closeMenu}}" aria-label="סגירת תפריט" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #F6EFE6; cursor: pointer; font-size: 22px; color: #23223A; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">×</button>
 </div>
 <div style="background: #FFF1C2; border-radius: 32px 32px 32px 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
-<strong style="font-size: 15px">המסע שלך · {{levelName}}</strong>
+<strong style="font-size: 15px">הפטפוט שלך · {{levelName}}</strong>
 <div style="height: 10px; border-radius: 5px; background: rgba(35,34,58,0.12); overflow: hidden"><div style="height: 100%; border-radius: 5px; background: #FF6B57; width: {{levelPct}}%"></div></div>
 <span style="font-size: 14px; color: #55546B">{{levelHint}}</span>
 </div>
@@ -143,7 +143,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <aside class="side" aria-label="תפריט צד" style="position: fixed; top: 100px; right: 20px; bottom: 20px; width: 260px; z-index: 15; flex-direction: column; gap: 14px; overflow-y: auto">
 <div style="background: #FFFFFF; border-radius: 40px 40px 40px 14px; padding: 18px 14px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32), 0 14px 30px rgba(35,34,58,0.08); display: flex; flex-direction: column; gap: 12px">
 <div style="background: #FFF1C2; border-radius: 30px 30px 30px 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
-<strong style="font-size: 15px">המסע שלך · {{levelName}}</strong>
+<strong style="font-size: 15px">הפטפוט שלך · {{levelName}}</strong>
 <div style="height: 10px; border-radius: 999px; background: rgba(35,34,58,0.12); overflow: hidden"><div style="height: 100%; border-radius: 999px; background: #FF6B57; width: {{levelPct}}%"></div></div>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
@@ -164,7 +164,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <button type="button" class="squish" onClick="{{goHome}}" style="flex: 1 1 0; min-height: 58px; border: none; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #23223A; font-size: 12px; font-weight: 800; background: {{navHome}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23223A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" fill="#FFB3A6"></path></svg>בית</button>
 <button type="button" class="squish" onClick="{{goSaved}}" style="flex: 1 1 0; min-height: 58px; border: none; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #23223A; font-size: 12px; font-weight: 800; background: {{navSaved}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#FFC93C" stroke="#23223A" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"></path></svg>שמורות</button>
 <button type="button" class="squish" onClick="{{goWords}}" style="flex: 1 1 0; min-height: 58px; border: none; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #23223A; font-size: 12px; font-weight: 800; background: {{navWords}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#A9DCF2" stroke="#23223A" stroke-width="2" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg>מילים</button>
-<button type="button" class="squish" onClick="{{goJourney}}" style="flex: 1 1 0; min-height: 58px; border: none; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #23223A; font-size: 12px; font-weight: 800; background: {{navJourney}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23223A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#A8E6CF"></path><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"></path></svg>המסע</button>
+<button type="button" class="squish" onClick="{{goJourney}}" style="flex: 1 1 0; min-height: 58px; border: none; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #23223A; font-size: 12px; font-weight: 800; background: {{navJourney}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23223A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#A8E6CF"></path><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"></path></svg>הפטפוט</button>
 <button type="button" class="squish" onClick="{{openMenu}}" style="flex: 1 1 0; min-height: 58px; border: none; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #23223A; font-size: 12px; font-weight: 800; background: transparent"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#D2C3FF" stroke="#23223A" stroke-width="1.8"><circle cx="5" cy="12" r="2.4"></circle><circle cx="12" cy="12" r="2.4"></circle><circle cx="19" cy="12" r="2.4"></circle></svg>עוד</button>
 </nav>
 
@@ -185,8 +185,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <span aria-hidden="true" class="rise" style="position: absolute; bottom: 8px; left: 20%; width: 14px; height: 14px; border-radius: 50%; background: #7ED9B8; animation-delay: 1.2s"></span>
 <div style="position: relative; flex: 999 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <span style="align-self: flex-start; background: #FFE0D6; border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 800; color: #9E2F1F; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">למחנכות ומטפלות במעון</span>
-<h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 40px; line-height: 1.1; font-weight: 800">כל פינה במעון היא הזדמנות לשיחה</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A3950">בחרי גיל ומרחב, וקבלי 5 פעילויות להעשרה שפתית, עם משפטים מוכנים ובנק מילים. יש יותר מ-300 פעילויות במאגר.</p>
+<h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 40px; line-height: 1.1; font-weight: 800">מה אומרים עכשיו, בהחתלה, בארוחה ובחצר</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A3950">בחרי גיל ומרחב, וקבלי 5 פעילויות להעשרה שפתית, עם משפטים מוכנים ומילים למרחב. יש יותר מ-300 פעילויות במאגר.</p>
 </div>
 <div style="position: relative; flex: 1 1 160px; max-width: 220px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 18px"><div aria-hidden="true" class="morph" style="position: absolute; inset: 0; background: #FFF1C2"></div><img class="bob" src="/_blob/55a5ba60b8c3fe4146b54f13b98b97ec" alt="פִּטְפּוּט, דמות של בועת דיבור מחייכת" width="170" height="155" style="position: relative; width: 100%; height: auto; display: block"></div>
 </section>
@@ -223,7 +223,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="squish" onClick="{{go}}" style="flex: 1 1 260px; min-height: 64px; border-radius: 999px; border: none; background: #FF6B57; color: #23223A; font-family: Rubik, Arial, sans-serif; font-size: 22px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(255,107,87,0.35)">בני לי 5 פעילויות</button>
+<button type="button" class="squish" onClick="{{go}}" style="flex: 1 1 260px; min-height: 64px; border-radius: 999px; border: none; background: #FF6B57; color: #23223A; font-family: Rubik, Arial, sans-serif; font-size: 22px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(255,107,87,0.35)">הראי לי 5 פעילויות</button>
 </sc-if>
 <sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1 1 260px; min-height: 64px; border-radius: 999px; background: #F3E9DC; color: #4A4960; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 16px; text-align: center; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{missing}}</div>
@@ -344,7 +344,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 </div>
 <sc-if value="{{x.hasWords}}" hint-placeholder-val="{{ false }}">
 <div style="background: #DDF0FB; border-radius: 30px 30px 30px 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
-<strong style="font-size: 16px">מילים מהבנק בפעילות הזאת</strong>
+<strong style="font-size: 16px">מילים למרחב בפעילות הזאת</strong>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{x.words}}" as="wd" hint-placeholder-count="3">
 <span style="background: #FFFFFF; border-radius: 999px; padding: 6px 14px; font-size: 16px; font-weight: 700; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{wd.w}}</span>
@@ -363,11 +363,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 </div>
 <sc-if value="{{x.isOrgS}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="{{x.doneStr}}" onClick="{{x.toggleDone}}" class="squish" style="align-self: flex-start; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B6E73; cursor: pointer; font-size: 16px; font-weight: 800; color: {{x.doneColor}}; background: {{x.doneBg}}">{{x.doneLabel}}</button></sc-if>
 <div class="fb-box" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #FDF6EE; border-radius: 28px; padding: 8px 10px 8px 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
-<strong style="font-size: 16px; margin-inline-end: auto">איך הלך?</strong>
-<button type="button" aria-pressed="{{x.goodStr}}" onClick="{{x.good}}" class="squish" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #0B6E73; cursor: pointer; font-size: 16px; font-weight: 800; color: {{x.goodColor}}; background: {{x.goodBg}}">עבד מעולה</button>
-<button type="button" aria-pressed="{{x.badStr}}" onClick="{{x.bad}}" class="squish" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #9A3B10; cursor: pointer; font-size: 16px; font-weight: 800; color: {{x.badColor}}; background: {{x.badBg}}">פחות עבד</button>
+<strong style="font-size: 16px; margin-inline-end: auto">נחזור עליה?</strong>
+<button type="button" aria-pressed="{{x.goodStr}}" onClick="{{x.good}}" class="squish" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #0B6E73; cursor: pointer; font-size: 16px; font-weight: 800; color: {{x.goodColor}}; background: {{x.goodBg}}">כן, התאים</button>
+<button type="button" aria-pressed="{{x.badStr}}" onClick="{{x.bad}}" class="squish" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #9A3B10; cursor: pointer; font-size: 16px; font-weight: 800; color: {{x.badColor}}; background: {{x.badBg}}">לא כרגע</button>
 </div>
-<sc-if value="{{x.fbGood}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; font-weight: 700; color: #0B6E73">מעולה! זה נרשם במסע שלך.</p></sc-if>
+<sc-if value="{{x.fbGood}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; font-weight: 700; color: #0B6E73">נרשם בפטפוט שלך.</p></sc-if>
 <sc-if value="{{x.fbBad}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #4A4960">תודה. הפעילות לא תוצע שוב ברענון. לחיצה נוספת מבטלת.</p></sc-if>
 <sc-if value="{{x.showDet}}" hint-placeholder-val="{{ false }}"><div class="det-box" style="background: #FFFFFF; border-radius: 26px 26px 26px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <sc-if value="{{x.isDone}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 800">מתי ביצעתן?</span>
@@ -380,7 +380,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{x.detS}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" class="squish" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; font-size: 15px; font-weight: 700; color: #23223A; background: {{c.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{c.label}}</button></sc-for></div>
 <span style="font-size: 15px; font-weight: 800">כמה זמן?</span>
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{x.detM}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" class="squish" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; font-size: 15px; font-weight: 700; color: #23223A; background: {{c.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{c.label}}</button></sc-for></div></sc-if>
-<sc-if value="{{x.showReason}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 800">מה לא עבד?</span>
+<sc-if value="{{x.showReason}}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 800">מה לא התאים?</span>
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{x.detR}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" class="squish" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; font-size: 15px; font-weight: 700; color: #23223A; background: {{c.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{c.label}}</button></sc-for></div></sc-if>
 <span style="font-size: 13px; color: #55546B">נשמר בלי שמות ובלי פרטים על ילדים.</span>
 </div></sc-if>
@@ -405,7 +405,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <sc-if value="{{vWordsHead}}" hint-placeholder-val="{{ false }}">
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <section style="background: #DDF0FB; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
-<h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">בנק מילים</h1>
+<h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">מילים למרחב</h1>
 <p style="margin: 0; font-size: 17px; color: #3A3950">מילים שכדאי שהילדים ישמעו שוב ושוב במרחב. סמני מילה כשהשתמשת בה.</p>
 </section>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -451,7 +451,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <p style="margin: 0; font-size: 15px; color: #55546B; line-height: 1.55">טיפ: בחרי 3 מילים לשבוע והשתמשי בהן בכל פעם שאת במרחב. החזרה היא מה שמאפשר לילדים לזהות את המילה ולהשתמש בה.</p>
 </sc-if>
 <sc-if value="{{bankNotReady}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; background: #FFFFFF; border-radius: 24px; padding: 16px 22px; font-size: 17px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">בחרי שכבת גיל ומרחב כדי לראות את בנק המילים.</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 24px; padding: 16px 22px; font-size: 17px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">בחרי שכבת גיל ומרחב כדי לראות את המילים למרחב.</p>
 </sc-if>
 </div>
 </sc-if>
@@ -461,7 +461,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <section style="background: #FFE0D6; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <img src="/_blob/55a5ba60b8c3fe4146b54f13b98b97ec" alt="" width="100" height="91" style="flex: none">
 <div style="flex: 999 1 220px; display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">המסע שלי</h1>
+<h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">הפטפוט שלי</h1>
 <span style="align-self: flex-start; background: #23223A; color: #FFFFFF; border-radius: 14px; padding: 4px 12px; font-size: 15px; font-weight: 800">{{levelName}}</span>
 <div style="height: 12px; border-radius: 6px; background: rgba(35,34,58,0.12); overflow: hidden"><div style="height: 100%; border-radius: 6px; background: #FF6B57; width: {{levelPct}}%"></div></div>
 <span style="font-size: 15px; color: #3A3950">{{levelHint}}</span>
@@ -505,7 +505,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <section style="background: #D8F3EA; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">עקרונות וטיפים</h1>
-<p style="margin: 0; font-size: 17px; color: #3A3950">חמישה הרגלים שהופכים כל רגע במעון לשיחה. הם מלווים את כל הפעילויות.</p>
+<p style="margin: 0; font-size: 17px; color: #3A3950">חמישה הרגלים שמלווים את כל הפעילויות במעון.</p>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
 <sc-for list="{{tips}}" as="tp" hint-placeholder-count="4">
@@ -513,7 +513,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" class="morph" style="width: 46px; height: 46px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">{{tp.n}}</span><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 20px; font-weight: 800">{{tp.t}}</h2></div>
 <p style="margin: 0; font-size: 16px; line-height: 1.6">{{tp.d}}</p>
 <p style="margin: 0; background: #FFFFFF; border-radius: 24px 24px 24px 8px; padding: 12px 16px; font-size: 16px; line-height: 1.5; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><strong>לדוגמה: </strong>{{tp.e}}</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3950"><strong>למה זה חשוב: </strong>{{tp.w}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3950"><strong>מה זה נותן לילדים: </strong>{{tp.w}}</p>
 </section>
 </sc-for>
 </div>
@@ -676,7 +676,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 </sc-if>
 <sc-if value="{{tabGuest}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 17px; line-height: 1.6">אפשר להשתמש בכל הפעילויות, בבנק המילים ובמסע גם בלי שם. השמירות והסימונים נשמרים במכשיר הזה.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">אפשר להשתמש בכל הפעילויות, במילים למרחב ובפטפוט שלך גם בלי שם. השמירות והסימונים נשמרים במכשיר הזה.</p>
 <button type="button" class="squish" onClick="{{loginGuest}}" style="min-height: 58px; border-radius: 999px; border: none; background: #FFC93C; color: #23223A; font-family: Rubik, Arial, sans-serif; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 22px rgba(255,201,60,0.4)">בואו נפטפט</button>
 </div>
 </sc-if>
@@ -758,7 +758,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <strong style="font-size: 15px">משך</strong>
 <sc-for list="{{dash.didM}}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 150px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 44px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></sc-if>
 </section>
-<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">למה "פחות עבד" (שכבה 4)</h2>
+<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">למה "לא כרגע" (שכבה 4)</h2>
 <sc-if value="{{dash.noR}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #55546B">עוד לא נבחרו סיבות.</p></sc-if>
 <sc-if value="{{dash.hasR}}" hint-placeholder-val="{{ false }}"><sc-for list="{{dash.didR}}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 150px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 44px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></sc-if>
 </section>
@@ -779,11 +779,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 </section>
 <section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">שביעות רצון לפי פעילות</h2>
-<span style="font-size: 14px; color: #55546B">לפי הסימון האחרון של כל משתמשת: עבד מעולה מול פחות עבד. זה מדד לנוחות ולהתאמה של הפעילות למטפלת, לא לשינוי אצל הילדים. ירוק 70% ומעלה, כתום 40% עד 69%, אדום מתחת ל-40%.</span>
+<span style="font-size: 14px; color: #55546B">לפי הסימון האחרון של כל משתמשת: "כן, התאים" מול "לא כרגע". זה מדד לנוחות ולהתאמה של הפעילות למטפלת, לא לשינוי אצל הילדים. ירוק 70% ומעלה, כתום 40% עד 69%, אדום מתחת ל-40%.</span>
 <sc-if value="{{dash.noRows}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; background: #FDF6EE; border-radius: 24px; padding: 12px 18px; font-size: 15px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">עוד אין משובים על פעילויות.</p></sc-if>
 <sc-if value="{{dash.hasRows}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<sc-for list="{{dash.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FDF6EE; border-radius: 999px; padding: 10px 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="flex: 999 1 260px; min-width: 0; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 140px; height: 14px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.bar}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 48px; text-align: left; font-family: Rubik, Arial, sans-serif; font-size: 17px; font-weight: 800">{{r.pct}}%</span><span style="flex: none; font-size: 13px; color: #3A3950">עבד {{r.g}} · לא עבד {{r.b}}</span></div></sc-for>
+<sc-for list="{{dash.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FDF6EE; border-radius: 999px; padding: 10px 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="flex: 999 1 260px; min-width: 0; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 140px; height: 14px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.bar}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 48px; text-align: left; font-family: Rubik, Arial, sans-serif; font-size: 17px; font-weight: 800">{{r.pct}}%</span><span style="flex: none; font-size: 13px; color: #3A3950">התאים {{r.g}} · לא כרגע {{r.b}}</span></div></sc-for>
 </div>
 </sc-if>
 </section>
@@ -1235,7 +1235,7 @@ yard: [
 };
 
 
-/* בנק מילים לכל שכבה ומרחב: n שמות עצם, v פעלים, d תיאורים ורגשות, s צלילים ומילים קטנות */
+/* מילים למרחב לכל שכבה ומרחב: n שמות של דברים, v מילות פעולה, d מילות תיאור ורגש, s צלילים ומילים קטנות */
 var W = {
 a1: {
 change: { n: ['טיטול', 'מגבון', 'בטן', 'רגל', 'יד', 'אף'], v: ['מורידים', 'מנגבים', 'שמים', 'סוגרים', 'מרימים'], d: ['נקי', 'רטוב', 'קר', 'נעים', 'רך'], s: ['אוֹפּ', 'הנה', 'נגמר', 'קוקו'] },
@@ -1286,9 +1286,9 @@ var SPACES = [
   { id: 'yard', label: 'חצר', icon: '/_blob/6fcbcaeb90e701c39a036db30b1db984', bg: '#E4F6D8', color: '#8FD46B' }
 ];
 var CATS = [
-  { k: 'n', label: 'שמות עצם', bg: '#DDF0FB' },
-  { k: 'v', label: 'פעלים', bg: '#FFE1D9' },
-  { k: 'd', label: 'תיאורים ורגשות', bg: '#FFE3EC' },
+  { k: 'n', label: 'שמות של דברים', bg: '#DDF0FB' },
+  { k: 'v', label: 'מילות פעולה', bg: '#FFE1D9' },
+  { k: 'd', label: 'מילות תיאור ורגש', bg: '#FFE3EC' },
   { k: 's', label: 'צלילים ומילים קטנות', bg: '#FFF1C2' }
 ];
 var NUMC = ['#FFB3A6', '#FFE08A', '#A9DCF2', '#D2C3FF', '#A8E6CF'];
@@ -1658,7 +1658,7 @@ function sbRpc(name, body, tok, keep) {
 function qLoad() { try { return JSON.parse(window.localStorage.getItem(QKEY) || '[]') || []; } catch (e) { return []; } }
 function qSave(a) { try { window.localStorage.setItem(QKEY, JSON.stringify(a.slice(-500))); } catch (e) {} }
 var PAL = ['#FF6B57', '#FFC93C', '#6FC3E8', '#B49CFF', '#7ED9B8', '#FF9D5C', '#FF8FAA', '#8FD46B'];
-var VLAB = { home: 'בית', saved: 'הפעילויות שלי', card: 'כרטיס תוכנית', words: 'בנק מילים', journey: 'המסע שלי', tips: 'עקרונות וטיפים', access: 'נגישות', about: 'אודות', admin: 'לוח בקרה', daily: 'סיכום יומי להורים' };
+var VLAB = { home: 'בית', saved: 'הפעילויות שלי', card: 'כרטיס תוכנית', words: 'מילים למרחב', journey: 'הפטפוט שלי', tips: 'עקרונות וטיפים', access: 'נגישות', about: 'אודות', admin: 'לוח בקרה', daily: 'סיכום יומי להורים' };
 var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
 // Calendar days are counted in Israel time, as in my_day_events. A 'did' event may carry d (YYYY-MM-DD): the day the activity was done, which can be up to LATE_DAYS before the day it was marked.
 var LATE_DAYS = 2;
@@ -1688,7 +1688,7 @@ function evText(e) {
   if (e.type === 'login') return 'כניסה למערכת';
   if (e.type === 'gen') return 'הפקת פעילויות: ' + where + ' · ' + e.n + ' ילדים';
   if (e.type === 'more') return 'רענון הצעות: ' + where;
-  if (e.type === 'fb') return (e.v === 'good' ? 'עבד מעולה: ' : (e.v === 'bad' ? 'פחות עבד: ' : 'ביטול משוב: ')) + e.act;
+  if (e.type === 'fb') return (e.v === 'good' ? 'התאים: ' : (e.v === 'bad' ? 'לא כרגע: ' : 'ביטול משוב: ')) + e.act;
   if (e.type === 'fav') return (e.on ? 'שמירה: ' : 'הסרה מהשמורות: ') + e.act;
   if (e.type === 'share') return 'שיתוף בוואטסאפ: ' + e.act;
   if (e.type === 'word') return (e.on ? 'סימון מילה: ' : 'ביטול סימון: ') + e.w;
@@ -2092,26 +2092,26 @@ class Component extends DCLogic {
     var li = 0; for (var q = 0; q < levels.length; q++) { if (score >= levels[q][0]) li = q; }
     var next = levels[li + 1];
     var levelPct = next ? Math.round(100 * (score - levels[li][0]) / (next[0] - levels[li][0])) : 100;
-    var levelHint = next ? 'עוד ' + (next[0] - score) + ' צעדים לדרגת ״' + next[1] + '״. כל פעילות שסימנת, שמרת או מילה שסימנת נספרות.' : 'הגעת לדרגה הגבוהה. כל הכבוד על העבודה!';
+    var levelHint = next ? 'עוד ' + ((next[0] - score) === 1 ? 'פעולה אחת' : (next[0] - score) + ' פעולות') + ' לדרגת ״' + next[1] + '״. נספרות פעילויות שסימנת או שמרת, ומילים שסימנת.' : 'הגעת לדרגה הגבוהה. כל הכבוד על העבודה!';
 
     var maxPer = 39;
     var spaceProg = SPACES.map(function (s) { var c = tried[s.id] || 0; return { label: s.label, icon: s.icon, color: s.color, count: c, max: maxPer, pct: Math.max(c ? 4 : 0, Math.round(100 * c / maxPer)) }; });
     var badges = [
-      { mark: '1', name: 'צעד ראשון', hint: 'סימנת פעילות ראשונה', on: triedTotal >= 1, bg: '#FFF1C2' },
-      { mark: '8', name: 'סיור במעון', hint: 'ניסית פעילות בכל 8 המרחבים', on: spacesTried >= 8, bg: '#D8F3EA' },
-      { mark: '20', name: 'אוצר מילים', hint: 'סימנת 20 מילים מהבנק', on: usedTotal >= 20, bg: '#DDF0FB' },
+      { mark: '1', name: 'פטפוט ראשון', hint: 'סימנת פעילות ראשונה', on: triedTotal >= 1, bg: '#FFF1C2' },
+      { mark: '8', name: 'בכל המרחבים', hint: 'ניסית פעילות בכל 8 המרחבים', on: spacesTried >= 8, bg: '#D8F3EA' },
+      { mark: '20', name: 'אוצר מילים', hint: 'סימנת 20 מילים למרחב', on: usedTotal >= 20, bg: '#DDF0FB' },
       { mark: '10', name: 'אספנית', hint: 'שמרת 10 פעילויות', on: favKeys.length >= 10, bg: '#FFE3EC' }
     ].map(function (x) { x.op = x.on ? '1' : '0.55'; if (!x.on) x.hint = 'עוד לא: ' + x.hint; return x; });
     var stats = [
-      { v: goodCount, label: 'פעילויות שעבדו מעולה', bg: '#D8F3EA' },
+      { v: goodCount, label: 'פעילויות שהתאימו', bg: '#D8F3EA' },
       { v: triedTotal, label: 'פעילויות שניסית', bg: '#FFF1C2' },
       { v: favKeys.length, label: 'פעילויות שמורות', bg: '#FFE3EC' },
       { v: usedTotal, label: 'מילים שסימנת', bg: '#DDF0FB' }
     ];
 
     var menuDefs = [
-      ['home', 'בית', 'ב', '#FFE0D6'], ['saved', 'הפעילויות שלי', '★', '#FFF1C2'], ['words', 'בנק מילים', 'א', '#DDF0FB'],
-      ['journey', 'המסע שלי', '↑', '#D8F3EA'], ['tips', 'עקרונות וטיפים', '!', '#ECE4FF']
+      ['home', 'בית', 'ב', '#FFE0D6'], ['saved', 'הפעילויות שלי', '★', '#FFF1C2'], ['words', 'מילים למרחב', 'א', '#DDF0FB'],
+      ['journey', 'הפטפוט שלי', 'פ', '#D8F3EA'], ['tips', 'עקרונות וטיפים', '!', '#ECE4FF']
     ];
     if (isAdmin) menuDefs.unshift(['admin', 'לוח בקרה', '▦', '#FFE0D6']);
     if (sess && sess.kind === 'org') menuDefs.splice(1, 0, ['daily', 'סיכום יומי להורים', '✉', '#D8F3EA']);
@@ -2134,7 +2134,7 @@ class Component extends DCLogic {
     ].map(function (o) { o.onStr = o.on ? 'true' : 'false'; o.bg = o.on ? '#0B6E73' : '#CFC6D9'; o.justify = o.on ? 'flex-start' : 'flex-end'; return o; });
 
     var tab = st.tab || 'acts';
-    var tabs = [{ id: 'acts', label: 'פעילויות' }, { id: 'words', label: 'בנק מילים' }].map(function (t) {
+    var tabs = [{ id: 'acts', label: 'פעילויות' }, { id: 'words', label: 'מילים למרחב' }].map(function (t) {
       var on = tab === t.id;
       return { label: t.label, sel: on ? 'true' : 'false', bg: on ? '#FFE0D6' : 'transparent', shadow: 'none', pick: function () { self.setState({ tab: t.id }); } };
     });
