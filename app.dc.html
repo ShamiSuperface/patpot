@@ -1904,7 +1904,7 @@ class Component extends DCLogic {
     }).catch(function () { self.setState({ dashState: 'error' }); });
   }
   log(e) { this.logAs(this.state.sess, e); }
-  begin(s) { try { window.localStorage.setItem(SESSKEY, JSON.stringify(s)); } catch (e) {} this.logAs(s, { type: 'login' }); this.setState({ sess: s, view: s.kind === 'admin' ? 'admin' : 'home', codeIn: '', pwIn: '', err: '', menu: false, busy: false }); this.top(); if (s.kind === 'admin') this.loadDash(); }
+  begin(s) { try { window.localStorage.setItem(SESSKEY, JSON.stringify(s)); } catch (e) {} try { if (window.pitputGA) window.pitputGA.login(s.kind); } catch (e) {} this.logAs(s, { type: 'login' }); this.setState({ sess: s, view: s.kind === 'admin' ? 'admin' : 'home', codeIn: '', pwIn: '', err: '', menu: false, busy: false }); this.top(); if (s.kind === 'admin') this.loadDash(); }
   signIn(email, pw, expect, badMsg) {
     var self = this;
     if (this.state.busy) return;
