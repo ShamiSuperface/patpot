@@ -7,7 +7,7 @@
    - בלי פרסום, בלי Google signals ובלי התאמה אישית של מודעות. */
 (function () {
   'use strict';
-  var GA_ID = ''; // Measurement ID, למשל G-XXXXXXXXXX. ריק = GA כבוי.
+  var GA_ID = 'G-NE8RCRR31R'; // Measurement ID של stream "אתר פטפוט". ריק = GA כבוי.
   var SESSKEY = 'patput-session';
   var TWAKEY = 'pitput-twa';
 
