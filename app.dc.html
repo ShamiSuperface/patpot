@@ -255,6 +255,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <span style="background: rgba(255,255,255,0.8); border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 700">{{selAge}}</span>
 </div>
+<button type="button" class="squish no-print" onClick="{{vidCard}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.85); color: #23223A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.22)"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #FF6B57; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 24 24" fill="#23223A"><path d="M7 4.5v15l13-7.5z"></path></svg></span>סרטון: מה יש בכרטיס פעילות</button>
 </div>
 <button type="button" class="squish" onClick="{{goHome}}" style="position: relative; flex: none; min-height: 48px; padding: 0 20px; border-radius: 999px; border: none; background: #FFFFFF; color: #23223A; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">שינוי בחירה</button>
 </section>
@@ -270,6 +271,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <section style="background: #FFF1C2; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">הפעילויות שלי</h1>
 <p style="margin: 0; font-size: 17px; color: #3A3950">הפעילויות שבחרת לתוכנית של היום, ואחריהן אלה שסימנת בכוכב. אפשר לתכנן לפני העבודה או במנוחה, ולסמן אחר כך מה ביצעתן.</p>
+<button type="button" class="squish no-print" onClick="{{vidMine}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.85); color: #23223A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.22)"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #FF6B57; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 24 24" fill="#23223A"><path d="M7 4.5v15l13-7.5z"></path></svg></span>סרטון: הפעילויות שלי, מילים והפטפוט</button>
 <sc-if value="{{hasPlanToday}}" hint-placeholder-val="{{ false }}"><div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
 <button type="button" class="squish" onClick="{{goCard}}" style="min-height: 50px; padding: 0 22px; border-radius: 999px; border: none; background: #0B6E73; color: #FFFFFF; font-size: 17px; font-weight: 800; cursor: pointer">כרטיס לשגרה: הדפסה או שליחה</button>
 <button type="button" class="squish" onClick="{{planClear}}" style="min-height: 50px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B6E73; background: #FFFFFF; color: #0B6E73; font-size: 16px; font-weight: 800; cursor: pointer">ניקוי התוכנית של היום</button>
@@ -407,6 +409,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <section style="background: #DDF0FB; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">מילים למרחב</h1>
 <p style="margin: 0; font-size: 17px; color: #3A3950">מילים שכדאי שהילדים ישמעו שוב ושוב במרחב. סמני מילה כשהשתמשת בה.</p>
+<button type="button" class="squish no-print" onClick="{{vidMine}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.85); color: #23223A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.22)"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #FF6B57; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 24 24" fill="#23223A"><path d="M7 4.5v15l13-7.5z"></path></svg></span>סרטון: הפעילויות שלי, מילים והפטפוט</button>
 </section>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <section aria-label="שכבת גיל" style="background: #FFFFFF; border-radius: 36px 36px 36px 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32), 0 8px 22px rgba(35,34,58,0.07)">
@@ -465,6 +468,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <span style="align-self: flex-start; background: #23223A; color: #FFFFFF; border-radius: 14px; padding: 4px 12px; font-size: 15px; font-weight: 800">{{levelName}}</span>
 <div style="height: 12px; border-radius: 6px; background: rgba(35,34,58,0.12); overflow: hidden"><div style="height: 100%; border-radius: 6px; background: #FF6B57; width: {{levelPct}}%"></div></div>
 <span style="font-size: 15px; color: #3A3950">{{levelHint}}</span>
+<button type="button" class="squish no-print" onClick="{{vidMine}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.85); color: #23223A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.22)"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #FF6B57; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 24 24" fill="#23223A"><path d="M7 4.5v15l13-7.5z"></path></svg></span>סרטון: הפעילויות שלי, מילים והפטפוט</button>
 </div>
 </section>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
@@ -551,6 +555,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <section style="background: #D8F3EA; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">סיכום יומי להורים</h1>
 <p style="margin: 0; font-size: 17px; color: #3A3950; line-height: 1.6">הסיכום אוסף את הפעילויות שסומנו ״ביצענו״ ליום שבחרת ואת המילים שסומנו באותו יום, מכל המכשירים של המעון. הוא כתוב ברמת הקבוצה, בלי שמות פעילויות, בלי משפטים שנשמעים כמו מידע על ילד מסוים ובלי מילים של כאב, מחלה או רגש קשה. חשש לגבי ילד מסוים נמסר רק בשיחה פרטית עם ההורים. קראי אותו לפני השליחה, ובוואטסאפ בחרי את קבוצת ההורים.</p>
+<button type="button" class="squish no-print" onClick="{{vidDaily}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.85); color: #23223A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.22)"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #FF6B57; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 24 24" fill="#23223A"><path d="M7 4.5v15l13-7.5z"></path></svg></span>סרטון: סיכום יומי להורים</button>
 </section>
 <div role="group" aria-label="סיכום לאיזה יום" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{dailyDays}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" class="squish" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: none; cursor: pointer; font-size: 16px; font-weight: 800; color: {{c.color}}; background: {{c.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{c.label}}</button></sc-for></div>
 <sc-if value="{{dailyLoading}}" hint-placeholder-val="{{ false }}"><p aria-live="polite" style="margin: 0; background: #FFFFFF; border-radius: 24px; padding: 16px 22px; font-size: 17px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">אוספים את הפעילויות...</p></sc-if>
@@ -698,7 +703,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <div role="dialog" aria-modal="true" aria-label="סרטון הסבר" style="position: fixed; inset: 0; z-index: 120; background: rgba(35,34,58,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
 <div style="background: #FFFFFF; border-radius: 36px 36px 36px 14px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(340px, 100%); max-height: 100%; box-sizing: border-box">
 <div style="width: min(300px, 100%, calc((100vh - 150px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #23223A">
-<iframe src="https://www.youtube-nocookie.com/embed/Bb63MZ9fp60?rel=0&amp;playsinline=1" title="סרטון הסבר על פִּטְפּוּט" width="100%" height="100%" style="border: 0; display: block" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+<iframe src="{{vidSrc}}" title="{{vidTitle}}" width="100%" height="100%" style="border: 0; display: block" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
 </div>
 <button type="button" class="squish" onClick="{{closeVidModal}}" style="min-height: 48px; padding: 0 26px; border-radius: 999px; border: none; background: #FF6B57; color: #23223A; font-size: 16px; font-weight: 800; cursor: pointer">סגירה</button>
 </div>
@@ -1625,6 +1630,7 @@ var TIPS = [
 var STORE = 'patput-v1';
 var EDGE = { a1: '#E9C45E', a2: '#EFA0B4', a3: '#8FC6E4', change: '#EFA0B4', breakfast: '#E9C45E', lunch: '#F0AE80', art: '#BBA6F2', socio: '#86D2B4', build: '#93C8EA', book: '#E5B886', yard: '#A6D686' };
 var LOGKEY = 'patput-log';
+var VIDS = { promo: ['Bb63MZ9fp60', 'סרטון הסבר על פִּטְפּוּט'], card: ['4XQZXs-Kh-I', 'סרטון: מה יש בכרטיס פעילות'], mine: ['9nK6TQCDF14', 'סרטון: הפעילויות שלי, מילים למרחב והפטפוט שלי'], daily: ['xnKDEXN0OBI', 'סרטון: סיכום יומי להורים'] };
 var SESSKEY = 'patput-session';
 var SITE_LINK = 'https://pitput.education/';
 var ORGS = [{ id: '75531', name: 'שביל הילדות' }, { id: '90852', name: 'גן אנגלית' }];
@@ -2157,7 +2163,7 @@ class Component extends DCLogic {
     return {
       rootCls: (st.big ? 'big ' : '') + (st.calm ? 'calm' : ''),
       vLogin: !sess, hasSess: !!sess, sessName: sess ? sess.name : '',
-      vidModal: !!st.vidM, closeVidModal: function () { self.setState({ vidM: false }); }, vidOpen: !!st.vid, vidStr: st.vid ? 'true' : 'false', vidRot: st.vid ? 'rotate(180deg)' : 'none', toggleVid: function () { self.setState({ vid: !self.state.vid }); },
+      vidModal: !!st.vidM, closeVidModal: function () { self.setState({ vidM: false }); }, vidSrc: 'https://www.youtube-nocookie.com/embed/' + (VIDS[st.vidM] || VIDS.promo)[0] + '?rel=0&playsinline=1', vidTitle: (VIDS[st.vidM] || VIDS.promo)[1], vidCard: function () { self.setState({ vidM: 'card' }); }, vidMine: function () { self.setState({ vidM: 'mine' }); }, vidDaily: function () { self.setState({ vidM: 'daily' }); }, vidOpen: !!st.vid, vidStr: st.vid ? 'true' : 'false', vidRot: st.vid ? 'rotate(180deg)' : 'none', toggleVid: function () { self.setState({ vid: !self.state.vid }); },
       loginTabs: loginTabs, tabOrg: lt === 'org', tabGuest: lt === 'guest', tabAdmin: lt === 'admin',
       codeIn: st.codeIn || '', pwIn: st.pwIn || '', err: st.err || '', hasErr: !!st.err,
       onCode: function (e) { var v = e && e.target ? e.target.value : ''; self._code = v; if (v !== self.state.codeQ || self.state.selOrg || !self.state.listOpen) self.setState({ codeQ: v, selOrg: null, listOpen: true, err: '' }); },
