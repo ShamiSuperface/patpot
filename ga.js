@@ -127,8 +127,7 @@
     box.setAttribute('aria-describedby', 'pp-consent-d');
     box.innerHTML =
       '<h2 id="pp-consent-t">מדידת תנועה לאתר</h2>' +
-      '<p id="pp-consent-d">נשמח להשתמש ב-Google Analytics כדי להבין מאיפה מגיעים לאתר ואילו עמודים נקראים. המדידה שומרת עוגיות בדפדפן, ופועלת רק לפני הכניסה לשירות. ' +
-      'אפשר לשנות את הבחירה בכל עת בקישור "הגדרות עוגיות". <a href="/privacy/#analytics">פרטים במדיניות הפרטיות</a></p>' +
+      '<p id="pp-consent-d">נשמח למדוד בעזרת Google Analytics מאיפה מגיעים לאתר. המדידה שומרת עוגיות ופועלת רק לפני הכניסה. <a href="/privacy/#analytics">פרטים</a></p>' +
       '<div class="pp-row"><button type="button" data-v="yes">אישור</button><button type="button" data-v="no">דחייה</button></div>';
     box.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('button[data-v]');
