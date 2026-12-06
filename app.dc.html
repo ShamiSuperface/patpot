@@ -603,6 +603,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 20px; font-weight: 800">מקורות</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3A3950">משרד החינוך, האגף לחינוך הגיל הרך · The Hanen Centre · Head Start · Anita Zucker Center, University of Florida · Juniper Gardens Children׳s Project · ZERO TO THREE · Whitehurst, קריאה דיאלוגית</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6"><a href="/research/" target="_blank" rel="noopener" style="color: #0B6E73; font-weight: 800">מה המחקר אומר</a>: ממצאים ממחקרים, ואיפה הם נמצאים בפעילויות.</p>
 </section>
 <section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 20px; font-weight: 800">יצירת קשר</h2>
@@ -2122,7 +2123,7 @@ class Component extends DCLogic {
     if (isAdmin) menuDefs.unshift(['admin', 'לוח בקרה', '▦', '#FFE0D6']);
     if (sess && sess.kind === 'org') menuDefs.splice(1, 0, ['daily', 'סיכום יומי להורים', '✉', '#D8F3EA']);
     var menuSep = menuDefs.length;
-    menuDefs.push(['video', 'סרטון לצוות חינוכי', '▶', '#FFE0D6'], ['guide', 'מדריך קצר לצוות', '?', '#DDF0FB']);
+    menuDefs.push(['video', 'סרטון לצוות חינוכי', '▶', '#FFE0D6'], ['guide', 'מדריך קצר לצוות', '?', '#DDF0FB'], ['research', 'מה המחקר אומר', 'מ', '#ECE4FF']);
     if (!isAdmin) menuDefs.push(['joinme', 'הוספת המעון שלי', '+', '#E4F6D8']);
     menuDefs.push(['access', 'נגישות ותצוגה', 'Aא', '#FFE3EC'], ['about', 'אודות ומקורות', 'i', '#FCE9D6'], ['contact', 'יצירת קשר', '@', '#D8F3EA']);
     var JOIN_TEXT = 'שלום, ראיתי את פִּטְפּוּט ואשמח לקבל הצעת מחיר להצטרפות המעון שלנו.';
@@ -2131,7 +2132,7 @@ class Component extends DCLogic {
     var menuItems = menuDefs.map(function (m, i) {
       var on = view === m[0] || (m[0] === 'home' && (view === 'results' || view === 'loading'));
       return { label: m[1], mark: m[2], dot: m[3], bg: on ? m[3] : '#FFFFFF', hasBadge: m[0] === 'saved' && favKeys.length > 0, badge: String(favKeys.length), sepB: i === menuSep ? '2px solid rgba(35,34,58,0.16)' : 'none', sepP: i === menuSep ? '10px' : '0', sepM: i === menuSep ? '6px' : '0',
-        go: function () { if (m[0] === 'logout') { self.logout(); return; } if (m[0] === 'contact') { self.setState({ menu: false }); window.location.href = 'mailto:hello@pitput.education'; return; } if (m[0] === 'video') { self.setState({ menu: false, vidM: true }); return; } if (m[0] === 'guide') { self.setState({ menu: false }); var g = null; try { g = window.open('/guide/', '_blank'); } catch (e) {} if (!g) window.location.href = '/guide/'; return; } if (m[0] === 'joinme') { self.setState({ menu: false }); window.location.href = JOIN_MAIL; return; } if (m[0] === 'home' && view === 'results') self.nav('results'); else self.nav(m[0]); if (m[0] === 'daily') self.loadDaily(ymd()); } };
+        go: function () { if (m[0] === 'logout') { self.logout(); return; } if (m[0] === 'contact') { self.setState({ menu: false }); window.location.href = 'mailto:hello@pitput.education'; return; } if (m[0] === 'video') { self.setState({ menu: false, vidM: true }); return; } if (m[0] === 'guide') { self.setState({ menu: false }); var g = null; try { g = window.open('/guide/', '_blank'); } catch (e) {} if (!g) window.location.href = '/guide/'; return; } if (m[0] === 'research') { self.setState({ menu: false }); var r = null; try { r = window.open('/research/', '_blank'); } catch (e) {} if (!r) window.location.href = '/research/'; return; } if (m[0] === 'joinme') { self.setState({ menu: false }); window.location.href = JOIN_MAIL; return; } if (m[0] === 'home' && view === 'results') self.nav('results'); else self.nav(m[0]); if (m[0] === 'daily') self.loadDaily(ymd()); } };
     });
 
     var settings = [
