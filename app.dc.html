@@ -741,19 +741,24 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <button type="button" class="squish" onClick="{{clearDatesBtn}}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: none; background: #F3E9DC; color: #23223A; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">ניקוי תאריכים</button>
 <span aria-live="polite" style="flex: 1 1 220px; align-self: center; font-size: 15px; font-weight: 700; color: #3A3950">{{rangeText}}</span>
 </div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 3px solid #F0E3D3"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 24px; font-weight: 800">דיווחי הצוות</h2><span style="font-size: 15px; color: #3A3950">מה המטפלות מדווחות על הפעילויות. בלי כניסות אורח.</span></div>
+<sc-if value="{{dash.hasSafe}}" hint-placeholder-val="{{ false }}"><section role="alert" style="background: #FFE0D6; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 0 0 3px #C2410C"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">התראה: סומן "לא בטוח" ({{dash.safeN}})</h2><span style="font-size: 14px; color: #3A3950">כל סימון מוצג מיד, גם בלי מינימום משובים וגם מאורחות. לבדוק את הפעילות.</span>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{dash.safe}}" as="r" hint-placeholder-count="2"><li style="background: #FFFFFF; border-radius: 22px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><strong style="font-size: 15px">{{r.label}}</strong><span style="font-size: 14px">{{r.who}} · {{r.time}}</span></li></sc-for></ul></section></sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<sc-for list="{{dash.kpis}}" as="k" hint-placeholder-count="8"><div class="pop" style="border-radius: 36px 36px 36px 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; background: {{k.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="font-family: Rubik, Arial, sans-serif; font-size: 34px; font-weight: 800; line-height: 1">{{k.v}}</span><span style="font-size: 15px; font-weight: 700">{{k.label}}</span></div></sc-for>
+<sc-for list="{{dash.teamKpis}}" as="k" hint-placeholder-count="4"><div class="pop" style="border-radius: 36px 36px 36px 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; background: {{k.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="font-family: Rubik, Arial, sans-serif; font-size: 34px; font-weight: 800; line-height: 1">{{k.v}}</span><span style="font-size: 15px; font-weight: 700">{{k.label}}</span></div></sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px">
-<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">כניסות לפי מעון</h2>
-<sc-for list="{{dash.byOrg}}" as="r" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 130px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 36px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for>
-<span style="font-size: 13px; color: #55546B">לא מושפע מסינון המעון.</span></section>
-<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">שימושים לפי שכבת גיל</h2>
-<sc-for list="{{dash.byAge}}" as="r" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 130px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 36px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></section>
-<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">שימושים לפי מרחב פעילות</h2>
-<sc-for list="{{dash.bySpace}}" as="r" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 130px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 36px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></section>
-
+<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
+<h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">"נחזור עליה?" לפי פעילות</h2>
+<span style="font-size: 14px; color: #55546B">לפי הסימון האחרון של כל משתמשת: "כן, התאים" מול "לא כרגע". סימן לבדוק פעילות, לא מדד לאיכות שלה ולא לשינוי אצל הילדים. צבע רק מ-5 משובים: ירוק 70% ומעלה, כתום 40% עד 69%, אדום מתחת ל-40%. מתחת ל-5 משובים: אפור, "מעט משובים".</span>
+<sc-if value="{{dash.noRows}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; background: #FDF6EE; border-radius: 24px; padding: 12px 18px; font-size: 15px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">עוד אין משובים על פעילויות.</p></sc-if>
+<sc-if value="{{dash.hasRows}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{dash.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FDF6EE; border-radius: 999px; padding: 10px 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="flex: 999 1 260px; min-width: 0; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 140px; height: 14px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.bar}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 48px; text-align: left; font-family: Rubik, Arial, sans-serif; font-size: 17px; font-weight: 800">{{r.pv}}</span><span style="flex: none; font-size: 13px; color: #3A3950">התאים {{r.g}} · לא כרגע {{r.b}}</span></div></sc-for>
 </div>
+</sc-if>
+</section>
+<sc-if value="{{dash.hasReview}}" hint-placeholder-val="{{ false }}"><section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">לבדיקה מקצועית</h2><span style="font-size: 14px; color: #55546B">פעילויות עם 5 משובים ומעלה ופחות מ-40% "כן, התאים". רשימה לבדיקה של הקלינאית, לא להסרה אוטומטית מהמאגר.</span>
+<sc-for list="{{dash.review}}" as="r" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; background: #FDF6EE; border-radius: 22px; padding: 10px 14px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><strong style="flex: 999 1 220px; font-size: 15px">{{r.label}}</strong><span style="font-size: 14px">{{r.pv}} · התאים {{r.g}} · לא כרגע {{r.b}}</span></div></sc-for></section></sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px">
 <section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">ביצוע ואסטרטגיות (שכבה 1)</h2>
 <p style="margin: 0; font-size: 15px; color: #4A4960">דיווח עצמי של המטפלות אחרי פעילות: {{dash.didN}} דיווחים, אחד לכל פעילות ביום. דיווח עצמי נוטה להיות גבוה מביצוע נצפה.</p>
@@ -783,16 +788,20 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <sc-if value="{{noObs}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #55546B">עוד אין תצפיות.</p></sc-if>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{obsList}}" as="o" hint-placeholder-count="3"><li style="background: #FDF6EE; border-radius: 22px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><strong style="font-size: 15px">{{o.head}}</strong><span style="font-size: 14px">{{o.body}}</span></li></sc-for></ul>
 </section>
-<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
-<h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">שביעות רצון לפי פעילות</h2>
-<span style="font-size: 14px; color: #55546B">לפי הסימון האחרון של כל משתמשת: "כן, התאים" מול "לא כרגע". זה מדד לנוחות ולהתאמה של הפעילות למטפלת, לא לשינוי אצל הילדים. ירוק 70% ומעלה, כתום 40% עד 69%, אדום מתחת ל-40%.</span>
-<sc-if value="{{dash.noRows}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; background: #FDF6EE; border-radius: 24px; padding: 12px 18px; font-size: 15px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">עוד אין משובים על פעילויות.</p></sc-if>
-<sc-if value="{{dash.hasRows}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<sc-for list="{{dash.rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FDF6EE; border-radius: 999px; padding: 10px 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="flex: 999 1 260px; min-width: 0; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 140px; height: 14px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.bar}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 48px; text-align: left; font-family: Rubik, Arial, sans-serif; font-size: 17px; font-weight: 800">{{r.pct}}%</span><span style="flex: none; font-size: 13px; color: #3A3950">התאים {{r.g}} · לא כרגע {{r.b}}</span></div></sc-for>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 3px solid #F0E3D3"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 24px; font-weight: 800">שימוש טכני</h2><span style="font-size: 15px; color: #3A3950">איך משתמשים בכלי. לא מדד הצלחה. כולל כניסות אורח.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{dash.techKpis}}" as="k" hint-placeholder-count="4"><div class="pop" style="border-radius: 36px 36px 36px 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; background: {{k.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><span style="font-family: Rubik, Arial, sans-serif; font-size: 34px; font-weight: 800; line-height: 1">{{k.v}}</span><span style="font-size: 15px; font-weight: 700">{{k.label}}</span></div></sc-for>
 </div>
-</sc-if>
-</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px">
+<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">כניסות לפי מעון</h2>
+<sc-for list="{{dash.byOrg}}" as="r" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 130px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 36px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for>
+<span style="font-size: 13px; color: #55546B">לא מושפע מסינון המעון.</span></section>
+<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">שימושים לפי שכבת גיל</h2>
+<sc-for list="{{dash.byAge}}" as="r" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 130px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 36px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></section>
+<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">שימושים לפי מרחב פעילות</h2>
+<sc-for list="{{dash.bySpace}}" as="r" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 130px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 36px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></section>
+
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px">
 <section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">באילו שעות מפיקים פעילויות</h2>
 <div style="height: 140px; display: flex; align-items: flex-end; gap: 4px"><sc-for list="{{dash.hours}}" as="h" hint-placeholder-count="14"><div style="flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><div style="width: 100%; border-radius: 999px 999px 6px 6px; min-height: 4px; height: {{h.pct}}%; background: {{h.color}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"></div><span style="font-size: 11px; font-weight: 700">{{h.label}}</span></div></sc-for></div></section>
@@ -1706,22 +1715,26 @@ function evText(e) {
   if (e.type === 'did') return 'פירוט ביצוע: ' + e.act;
   return e.type;
 }
+var FB_MIN = 5;
 function buildDash(log, f, r, from, to) {
   var now = Date.now(), since = r === '7' ? now - 7 * 864e5 : (r === '30' ? now - 30 * 864e5 : 0), until = Infinity;
   if (r === 'custom') { since = from ? new Date(from + 'T00:00:00').getTime() : 0; until = to ? new Date(to + 'T23:59:59').getTime() : Infinity; }
   var L = log.filter(function (e) { return e && e.t >= since && e.t <= until; });
   var F = f === 'all' ? L : L.filter(function (e) { return e.u === f; });
   var lo = {}; L.forEach(function (e) { if (e.type === 'login') inc(lo, e.u); });
+  var safe = [];
   var c = {}, age = {}, sp = {}, nb = {}, hrs = {}, days = {}, favs = {}, words = {}, views = {}, last = {}, daySet = {}, didLast = {};
   F.forEach(function (e) {
     inc(c, e.type);
     var d = new Date(e.t); daySet[d.toDateString()] = 1;
     if (e.type === 'gen') { inc(age, e.age); inc(sp, e.space); inc(hrs, d.getHours()); inc(days, d.getDay()); }
-    if (e.type === 'fb') last[e.u + '#' + actKey(e.age + '|' + e.space + '|' + (e.id || e.act))] = e.v;
+    if (e.type === 'did' && e.r === 'safe') safe.push(e);
+    var isG = e.u === 'guest';
+    if (e.type === 'fb' && !isG) last[e.u + '#' + actKey(e.age + '|' + e.space + '|' + (e.id || e.act))] = e.v;
     if (e.type === 'fav') inc(favs, actKey(e.age + '|' + e.space + '|' + (e.id || e.act)), e.on ? 1 : -1);
     if (e.type === 'word') inc(words, e.w, e.on ? 1 : -1);
     if (e.type === 'view') inc(views, e.view);
-    if (e.type === 'did') didLast[e.u + '#' + actKey(e.age + '|' + e.space + '|' + (e.id || e.act)) + '#' + (e.d || ymd(e.t))] = e;
+    if (e.type === 'did' && !isG) didLast[e.u + '#' + actKey(e.age + '|' + e.space + '|' + (e.id || e.act)) + '#' + (e.d || ymd(e.t))] = e;
   });
   var DA = Object.keys(didLast).map(function (k) { return didLast[k]; }), DL = DA.filter(function (e) { return e.done !== false; }), dn = DL.length;
   var sc = {}, mc = {}, rc = {}; DL.forEach(function (e) { (e.s || []).forEach(function (q) { inc(sc, q); }); if (e.m) inc(mc, String(e.m)); }); DA.forEach(function (e) { if (e.r) inc(rc, e.r); });
@@ -1729,22 +1742,31 @@ function buildDash(log, f, r, from, to) {
   var rTot = 0; Object.keys(rc).forEach(function (q) { rTot += rc[q]; });
   var acts = {}, good = 0, bad = 0;
   Object.keys(last).forEach(function (k) { var v = last[k]; if (v !== 'good' && v !== 'bad') return; var a = k.split('#').slice(1).join('#'); if (!acts[a]) acts[a] = { g: 0, b: 0 }; if (v === 'good') { acts[a].g++; good++; } else { acts[a].b++; bad++; } });
-  var rows = Object.keys(acts).map(function (k) { var x = acts[k], t = x.g + x.b, pct = Math.round(100 * x.g / t); return { label: actLabel(k), g: x.g, b: x.b, total: t, pct: pct, bar: Math.max(4, pct), color: pct >= 70 ? '#0B6E73' : (pct >= 40 ? '#F4B07A' : '#C2410C') }; }).sort(function (a, b) { return b.total - a.total || b.pct - a.pct; }).slice(0, 30);
+  var rows = Object.keys(acts).map(function (k) { var x = acts[k], t = x.g + x.b, pct = Math.round(100 * x.g / t), few = t < FB_MIN; return { label: actLabel(k), g: x.g, b: x.b, total: t, pct: pct, few: few, pv: few ? 'מעט משובים' : pct + '%', bar: few ? 100 : Math.max(4, pct), color: few ? '#D9D4CC' : (pct >= 70 ? '#0B6E73' : (pct >= 40 ? '#F4B07A' : '#C2410C')) }; }).sort(function (a, b) { return b.total - a.total || b.pct - a.pct; });
+  var review = rows.filter(function (r) { return !r.few && r.pct < 40; });
+  rows = rows.slice(0, 30);
+  var safeL = safe.slice(-20).reverse().map(function (e) { var tm = ''; try { tm = new Date(e.t).toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (x) {} return { label: actLabel(actKey(e.age + '|' + e.space + '|' + (e.id || e.act))), who: e.u === 'guest' ? 'אורחת' : orgName(e.u), time: tm }; });
   var hk = [], hl = []; for (var h = 6; h <= 19; h++) { hk.push(h); hl.push(String(h)); }
   var feed = F.slice(-15).reverse().map(function (e) { var tm = ''; try { tm = new Date(e.t).toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (x) {} return { text: evText(e), who: e.u === 'guest' ? 'אורחת' : orgName(e.u), time: tm }; });
   var topFav = topList(favs, 8, actLabel), topWords = topList(words, 12), topViews = topList(views, 8, function (k) { return VLAB[k] || k; });
   return {
     didN: dn, noDid: dn === 0, hasDid: dn > 0, didS: pctRows(sc, STRATS, dn, '#0B6E73'), didM: pctRows(mc, MINS.map(function (m) { return [String(m), m + ' דקות']; }), dn, '#FF6B57'), didR: pctRows(rc, REASONS, 0, '#C2410C'), noR: rTot === 0, hasR: rTot > 0,
-    kpis: [
+    techKpis: [
       { v: c.login || 0, label: 'כניסות', bg: '#FFE0D6' },
+      { v: F.filter(function (e) { return e.type === 'login' && e.u === 'guest'; }).length, label: 'מתוכן כניסות אורח', bg: '#F3E9DC' },
       { v: c.gen || 0, label: 'הפקות פעילויות', bg: '#FFF1C2' },
       { v: c.more || 0, label: 'רענוני הצעות', bg: '#DDF0FB' },
-      { v: (good + bad) ? Math.round(100 * good / (good + bad)) + '%' : '-', label: 'שביעות רצון מהפעילויות', bg: '#D8F3EA' },
-      { v: (good + bad), label: 'משובים על פעילויות', bg: '#ECE4FF' },
       { v: c.share || 0, label: 'שיתופים בוואטסאפ', bg: '#FFE3EC' },
       { v: Object.keys(daySet).length, label: 'ימי שימוש', bg: '#FCE9D6' },
       { v: c.gen ? (Math.round(10 * (c.more || 0) / c.gen) / 10) : 0, label: 'רענונים בממוצע להפקה', bg: '#E4F6D8' }
     ],
+    teamKpis: [
+      { v: (good + bad) ? Math.round(100 * good / (good + bad)) + '%' : '-', label: '"נחזור עליה?": כן, התאים', bg: '#D8F3EA' },
+      { v: (good + bad), label: 'משובים על פעילויות', bg: '#ECE4FF' },
+      { v: dn, label: 'דיווחי "ביצענו"', bg: '#FFF1C2' }
+    ],
+    safe: safeL, hasSafe: safeL.length > 0, safeN: safe.length,
+    review: review, hasReview: review.length > 0,
     byOrg: bars(lo, ORGS.map(function (o) { return o.id; }).concat(['guest']), ORGS.map(function (o) { return o.name; }).concat(['אורחות (בלי שם)']), ['#FF6B57', '#6FC3E8', '#7ED9B8', '#FFC93C', '#FF8FAA', '#B49CFF']),
     byAge: bars(age, AGES.map(function (a) { return a.id; }), AGES.map(function (a) { return a.label; }), ['#FFC93C', '#FF8FAA', '#6FC3E8']),
     bySpace: bars(sp, SPACES.map(function (s) { return s.id; }), SPACES.map(function (s) { return s.label; }), SPACES.map(function (s) { return s.color; })),
