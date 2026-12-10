@@ -773,15 +773,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <sc-if value="{{dash.hasR}}" hint-placeholder-val="{{ false }}"><sc-for list="{{dash.didR}}" as="r" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 0 0 150px; font-size: 15px; font-weight: 700">{{r.label}}</span><div style="flex: 1 1 auto; height: 16px; border-radius: 999px; background: #F3E9DC; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{r.pct}}%; background: {{r.color}}"></div></div><span style="flex: none; min-width: 44px; text-align: left; font-weight: 800">{{r.v}}</span></div></sc-for></sc-if>
 </section>
 </div>
-<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">תצפית של 5 דקות (שכבות 2 ו-3)</h2>
-<p style="margin: 0; font-size: 15px; color: #4A4960">למדריכה: צפי 5 דקות בשגרה אחת וספרי. רק ספירה ברמת הקבוצה, בלי שמות ובלי טקסט חופשי. משמש להדרכה ולמעקב לאורך זמן, לא להשוואה בין מעונות.</p>
+<section style="background: #FFFFFF; border-radius: 36px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">תצפית בשגרה, פעם בשבועיים (שכבות 2 ו-3)</h2>
+<p style="margin: 0; font-size: 15px; color: #4A4960">מנהלת המעון (או המדריכה החינוכית כשהיא במעון) צופה 2 דקות בלי לספור, ואז 5 דקות סופרת שש התנהגויות של המבוגר. שתי תצפיות בסיס בשתי שגרות, ואחר כך תצפית כל שבועיים, לסירוגין בין שתי השגרות, במשך 12 שבועות. כל שגרה מושווית רק לעצמה. ספירה ברמת הקבוצה בלבד, בלי שמות. לא להערכת עובדים. תצפית תרגול לא נשמרת כאן.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="o-org" style="font-size: 14px; font-weight: 800">מעון</label><select id="o-org" class="obs-sel" onChange="{{obsOrg}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #F0E3D3; background: #FDF6EE; padding: 0 14px; font-size: 16px; font-family: inherit; color: #23223A"><sc-for list="{{obsOrgs}}" as="o" hint-placeholder-count="2"><option value="{{o.id}}">{{o.name}}</option></sc-for></select></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="o-grp" style="font-size: 14px; font-weight: 800">קבוצה (תווית, לא שמות)</label><input id="o-grp" class="obs-in" type="text" maxlength="30" placeholder="לדוגמה: פעוטות א" onInput="{{obsGrp}}" onChange="{{obsGrp}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #F0E3D3; background: #FDF6EE; padding: 0 14px; font-size: 16px; font-family: inherit; color: #23223A"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="o-rt" style="font-size: 14px; font-weight: 800">שגרה</label><select id="o-rt" class="obs-sel" onChange="{{obsRt}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #F0E3D3; background: #FDF6EE; padding: 0 14px; font-size: 16px; font-family: inherit; color: #23223A"><sc-for list="{{obsRts}}" as="o" hint-placeholder-count="8"><option value="{{o.id}}">{{o.name}}</option></sc-for></select></div>
+<sc-for list="{{obsMeta}}" as="m" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px"><label for="{{m.fid}}" style="font-size: 14px; font-weight: 800">{{m.label}}</label><select id="{{m.fid}}" class="obs-sel" onChange="{{m.set}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #F0E3D3; background: #FDF6EE; padding: 0 14px; font-size: 16px; font-family: inherit; color: #23223A"><sc-for list="{{m.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for></select></div></sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
-<sc-for list="{{obsFields}}" as="f" hint-placeholder-count="9"><div style="display: flex; flex-direction: column; gap: 2px"><label for="{{f.fid}}" style="font-size: 14px; font-weight: 800">{{f.label}}</label><span style="font-size: 12px; color: #55546B">{{f.hint}}</span><input id="{{f.fid}}" class="obs-in" type="number" inputmode="numeric" min="0" max="300" placeholder="0" onInput="{{f.set}}" onChange="{{f.set}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #F0E3D3; background: #FDF6EE; padding: 0 14px; font-size: 16px; font-family: inherit; color: #23223A"></div></sc-for>
+<sc-for list="{{obsFields}}" as="f" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 2px"><label for="{{f.fid}}" style="font-size: 14px; font-weight: 800">{{f.label}}</label><span style="font-size: 12px; color: #55546B">{{f.hint}}</span><input id="{{f.fid}}" class="obs-in" type="number" inputmode="numeric" min="0" max="300" placeholder="0" onInput="{{f.set}}" onChange="{{f.set}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #F0E3D3; background: #FDF6EE; padding: 0 14px; font-size: 16px; font-family: inherit; color: #23223A"></div></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><button type="button" onClick="{{obsSave}}" class="squish" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: none; cursor: pointer; background: #FF6B57; color: #23223A; font-size: 16px; font-weight: 800">שמירת תצפית</button><span aria-live="polite" style="font-size: 15px; font-weight: 700">{{obsMsg}}</span></div>
 <sc-if value="{{noObs}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #55546B">עוד אין תצפיות.</p></sc-if>
@@ -1313,7 +1314,10 @@ var GOALSEEN = [['y', 'כן'], ['p', 'חלקית'], ['n', 'לא'], ['u', 'לא �
 // Words kept out of the parent summary: pain, illness, negative emotion and toileting can read as news about one child.
 var SENS_W = /^(כוא|כאב|עצוב|חול|בוכ|בכי|כועס|כעס|נפל|רטוב|פוחד|מפחד|פחד|נבהל|לא רוצה|קשה|חיתול|פיפי|קקי)/;
 var REASONS = [['long', 'ארוך מדי'], ['hard', 'קשה לגיל'], ['easy', 'קל מדי'], ['mat', 'חסר ציוד'], ['big', 'קבוצה גדולה מדי'], ['int', 'לא עניין את הילדים'], ['safe', 'לא בטוח']];
-var OBSF = [['waits', 'המתנות לתגובה', 'המטפלת עוצרת ומחכה'], ['narr', 'תמלול', 'מתארת במילים מה קורה'], ['expand', 'הרחבות', 'מוסיפה מילה למה שהילד אמר'], ['choice', 'שאלות בחירה', 'זה או זה?'], ['testq', 'שאלות מבחן', 'מה זה? איזה צבע?'], ['direct', 'הוראות ניהול', 'שב, אל תיגע'], ['inits', 'יוזמות של ילדים', 'ילד פונה ראשון, במילה או בתנועה'], ['chains', 'שרשראות של 3 תורות', 'הלוך-חזור-הלוך'], ['newwords', 'מילים חדשות בהקשר', 'מילה חדשה שנשמעה במצב אמיתי']];
+var OBSF = [['waits', 'המתנות לתגובה', 'המטפלת עוצרת ומחכה'], ['narr', 'תמלול', 'מתארת במילים מה קורה'], ['expand', 'הרחבות', 'מוסיפה מילה למה שהילד אמר'], ['choice', 'שאלות בחירה', 'זה או זה?'], ['testq', 'שאלות מבחן', 'מה זה? איזה צבע?'], ['direct', 'הוראות ניהול', 'שב, אל תיגע']];
+// Observation meta (Shiri 5.12): base/follow-up, who observed, how much the group used pitput in the last two weeks, and whether a different staff member was observed.
+var OBS_META = { kind: ['סוג תצפית', [['base', 'בסיס'], ['follow', 'מעקב']]], observer: ['מי צפתה', [['manager', 'מנהלת המעון'], ['instructor', 'מדריכה חינוכית']]], usage: ['בשבועיים האחרונים הקבוצה עבדה עם פִּטְפּוּט', [['much', 'הרבה'], ['little', 'מעט'], ['none', 'בכלל לא']]], sub: ['איש הצוות הנצפה', [['0', 'הקבוע'], ['1', 'אחר מאותה קבוצה']]] };
+function obsMetaLabel(k, v) { var m = OBS_META[k]; if (!m) return ''; for (var i = 0; i < m[1].length; i++) if (m[1][i][0] === String(v)) return m[1][i][1]; return ''; }
 var DUR = { a1: '2-3 דקות', a2: '3-5 דקות', a3: '3-5 דקות' };
 // Observable goal per activity: what the caregiver can see in the children. Read as: subject by age + this text.
 var OG = {
@@ -1907,14 +1911,14 @@ class Component extends DCLogic {
     }).catch(function () { self.setState({ dailyState: 'error' }); });
   }
   saveObs() {
-    var self = this, f = Object.assign({ org: ORGS[0].id, routine: SPACES[0].id, grp: '' }, this._obs || {}), o = { org: f.org, grp: (f.grp || '').trim(), routine: f.routine, mins: 5 }, bad = false;
+    var self = this, f = Object.assign({ org: ORGS[0].id, routine: SPACES[0].id, grp: '', kind: 'base', observer: 'manager', usage: 'much', sub: '0' }, this._obs || {}), o = { org: f.org, grp: (f.grp || '').trim(), routine: f.routine, mins: 5, kind: f.kind, observer: f.observer, usage: f.usage, sub: f.sub === '1' }, bad = false;
     OBSF.forEach(function (q) { var v = parseInt(f[q[0]] || '0', 10); if (isNaN(v) || v < 0 || v > 300) bad = true; o[q[0]] = isNaN(v) ? 0 : v; });
     if (bad) { this.setState({ obsMsg: 'כל ספירה צריכה להיות מספר בין 0 ל-300.' }); return; }
     this.setState({ obsMsg: 'שומרת...' });
     sbToken().then(function (tok) {
       if (!tok) { self.logout(); return; }
       return sbRpc('log_observation', { o: o }, tok).then(function () {
-        self._obs = { org: f.org, routine: f.routine, grp: f.grp };
+        self._obs = { org: f.org, routine: f.routine, grp: f.grp, kind: f.kind, observer: f.observer, usage: f.usage, sub: f.sub };
         try { document.querySelectorAll('input.obs-in[type=number]').forEach(function (i) { i.value = ''; }); } catch (x) {}
         return sbRpc('admin_observations', {}, tok).then(function (rows) { self.setState({ obs: rows || [], obsMsg: 'התצפית נשמרה.' }); });
       });
@@ -2212,6 +2216,7 @@ class Component extends DCLogic {
       obsFields: OBSF.map(function (q) { return { fid: 'o-' + q[0], label: q[1], hint: q[2], set: function (e) { self._obs = self._obs || {}; self._obs[q[0]] = e && e.target ? e.target.value : ''; } }; }),
       obsOrg: function (e) { self._obs = self._obs || {}; self._obs.org = e && e.target ? e.target.value : ''; },
       obsRt: function (e) { self._obs = self._obs || {}; self._obs.routine = e && e.target ? e.target.value : ''; },
+      obsMeta: Object.keys(OBS_META).map(function (k) { return { fid: 'o-' + k, label: OBS_META[k][0], opts: OBS_META[k][1].map(function (q) { return { id: q[0], name: q[1] }; }), set: function (e) { self._obs = self._obs || {}; self._obs[k] = e && e.target ? e.target.value : ''; } }; }),
       obsGrp: function (e) { self._obs = self._obs || {}; self._obs.grp = e && e.target ? e.target.value : ''; },
       obsMsg: st.obsMsg || '',
       obsSave: function () { self.saveObs(); },
@@ -2220,8 +2225,9 @@ class Component extends DCLogic {
         var resp = o.waits + o.narr + o.expand + o.choice, all = resp + o.testq + o.direct, tm = '';
         try { tm = new Date(o.t).toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: '2-digit' }); } catch (x) {}
         var sp = byId(SPACES, o.routine);
-        return { head: tm + ' · ' + orgName(o.org) + (o.grp ? ' · ' + o.grp : '') + (sp ? ' · ' + sp.label : ''),
-          body: 'שיח תגובתי: ' + (all ? Math.round(100 * resp / all) + '%' : '-') + ' (' + resp + ' מתוך ' + all + ') · המתנות ' + o.waits + ' · הרחבות ' + o.expand + ' · שאלות מבחן ' + o.testq + ' · יוזמות ילדים ' + o.inits + ' · שרשראות ' + o.chains + ' · מילים חדשות ' + o.newwords };
+        var meta = [obsMetaLabel('kind', o.kind), o.observer ? obsMetaLabel('observer', o.observer) : '', o.usage ? 'עבדו עם פִּטְפּוּט: ' + obsMetaLabel('usage', o.usage) : '', o.sub ? 'איש צוות אחר' : ''].filter(Boolean).join(' · ');
+        return { head: tm + ' · ' + orgName(o.org) + (o.grp ? ' · ' + o.grp : '') + (sp ? ' · ' + sp.label : '') + (meta ? ' · ' + meta : ''),
+          body: 'שיח תגובתי: ' + (all ? Math.round(100 * resp / all) + '%' : '-') + ' (' + resp + ' מתוך ' + all + ') · המתנות ' + o.waits + ' · תמלול ' + o.narr + ' · הרחבות ' + o.expand + ' · בחירה ' + o.choice + ' · שאלות מבחן ' + o.testq + ' · הוראות ' + o.direct };
       }),
       onFrom: function (e) { var v = e && e.target ? e.target.value : ''; if (v !== (self.state.admFrom || '')) self.setDate('admFrom', v); },
       onTo: function (e) { var v = e && e.target ? e.target.value : ''; if (v !== (self.state.admTo || '')) self.setDate('admTo', v); },
