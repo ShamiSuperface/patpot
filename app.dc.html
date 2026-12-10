@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 body{margin:0;background:#FDF6EE}
-@media print{body{background:#FFFFFF}body *{visibility:hidden}.print-card,.print-card *{visibility:visible}.mainwrap{position:static !important}.print-card{position:absolute;top:0;right:0;left:0;box-sizing:border-box;box-shadow:none !important;border-radius:0 !important;padding:8mm 10mm !important}.print-item{break-inside:avoid}.no-print{display:none !important}}
+@media print{body{background:#FFFFFF}body *{visibility:hidden}.print-card,.print-card *{visibility:visible}.mainwrap{position:static !important}.print-card{position:absolute;top:0;right:0;left:0;box-sizing:border-box;box-shadow:none !important;border-radius:0 !important;padding:8mm 10mm !important}.print-item{break-inside:avoid}.no-print{display:none !important}.poster-w{font-size:48px !important;padding:10px 26px !important}.poster-t{font-size:44px !important}}
 a{color:#0B6E73}a:hover{color:#084F53}
 button{font-family:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3px}
@@ -270,18 +270,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <sc-if value="{{vSaved}}" hint-placeholder-val="{{ false }}">
 <section style="background: #FFF1C2; border-radius: 44px 44px 44px 110px; padding: 24px 24px 30px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <h1 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 28px; font-weight: 800">הפעילויות שלי</h1>
-<p style="margin: 0; font-size: 17px; color: #3A3950">הפעילויות שבחרת לתוכנית של היום, ואחריהן אלה שסימנת בכוכב. אפשר לתכנן לפני העבודה או במנוחה, ולסמן אחר כך מה ביצעתן.</p>
+<p style="margin: 0; font-size: 17px; color: #3A3950">הפעילויות שבחרת לתוכנית, להיום ולימים הבאים, ואחריהן אלה שסימנת בכוכב. אפשר לתכנן לפני העבודה או במנוחה, ולסמן אחר כך מה ביצעתן.</p>
 <button type="button" class="squish no-print" onClick="{{vidMine}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.85); color: #23223A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.22)"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #FF6B57; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 24 24" fill="#23223A"><path d="M7 4.5v15l13-7.5z"></path></svg></span>סרטון: הפעילויות שלי, מילים והפטפוט</button>
-<sc-if value="{{hasPlanToday}}" hint-placeholder-val="{{ false }}"><div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+<sc-if value="{{hasPlanAny}}" hint-placeholder-val="{{ false }}"><div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
 <button type="button" class="squish" onClick="{{goCard}}" style="min-height: 50px; padding: 0 22px; border-radius: 999px; border: none; background: #0B6E73; color: #FFFFFF; font-size: 17px; font-weight: 800; cursor: pointer">כרטיס לשגרה: הדפסה או שליחה</button>
-<button type="button" class="squish" onClick="{{planClear}}" style="min-height: 50px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B6E73; background: #FFFFFF; color: #0B6E73; font-size: 16px; font-weight: 800; cursor: pointer">ניקוי התוכנית של היום</button>
+<button type="button" class="squish" onClick="{{planClear}}" style="min-height: 50px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B6E73; background: #FFFFFF; color: #0B6E73; font-size: 16px; font-weight: 800; cursor: pointer; display: {{planClearDisp}}">ניקוי התוכנית של היום</button>
 </div></sc-if>
 </section>
 <sc-if value="{{noSaved}}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border-radius: 44px; padding: 30px 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <img src="/_blob/55a5ba60b8c3fe4146b54f13b98b97ec" alt="" width="110" height="100">
 <p style="margin: 0; font-size: 18px; font-weight: 700">עוד אין פעילויות בתוכנית או בשמורות</p>
-<p style="margin: 0; font-size: 16px; color: #55546B">בכל כרטיס פעילות יש כפתור ״לתוכנית של היום״ וכפתור ״שמירה״. מה שתבחרי יופיע כאן.</p>
+<p style="margin: 0; font-size: 16px; color: #55546B">בכל כרטיס פעילות יש כפתור ״לתוכנית״ (להיום או ליום אחר השבוע) וכפתור ״שמירה״. מה שתבחרי יופיע כאן.</p>
 <button type="button" onClick="{{goHome}}" style="min-height: 50px; padding: 0 24px; border-radius: 25px; border: none; background: #FF6B57; color: #23223A; font-size: 18px; font-weight: 800; cursor: pointer">למציאת פעילויות</button>
 </div>
 </sc-if>
@@ -363,6 +363,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <button type="button" onClick="{{x.toggleFav}}" aria-pressed="{{x.favStr}}" class="squish" style="min-height: 48px; padding: 0 18px; border-radius: 999px; border: none; cursor: pointer; font-size: 16px; font-weight: 800; color: #23223A; display: flex; align-items: center; gap: 8px; background: {{x.favBg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{x.starFill}}" stroke="#23223A" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"></path></svg>{{x.favLabel}}</button>
 <a href="{{x.wa}}" target="_blank" rel="noopener" onClick="{{x.share}}" class="squish" style="min-height: 48px; padding: 0 18px; border-radius: 999px; background: #D8F3EA; color: #23223A; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; text-decoration: none; box-sizing: border-box; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#23223A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"></path></svg>שיתוף בוואטסאפ</a>
 </div>
+<sc-if value="{{x.planOpen}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="לאיזה יום לתכנן" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #FDF6EE; border-radius: 28px; padding: 10px 14px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)"><strong style="font-size: 15px; flex: 1 1 100%">לאיזה יום?</strong><sc-for list="{{x.planDays}}" as="d" hint-placeholder-count="6"><button type="button" class="squish" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; font-size: 15px; font-weight: 800; color: #23223A; background: {{d.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{d.label}}</button></sc-for><sc-if value="{{x.canRemove}}" hint-placeholder-val="{{ false }}"><button type="button" class="squish" onClick="{{x.planRemove}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid #C2410C; cursor: pointer; font-size: 15px; font-weight: 800; color: #C2410C; background: #FFFFFF">הסרה מהתוכנית</button></sc-if></div></sc-if>
 <sc-if value="{{x.isOrgS}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="{{x.doneStr}}" onClick="{{x.toggleDone}}" class="squish" style="align-self: flex-start; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B6E73; cursor: pointer; font-size: 16px; font-weight: 800; color: {{x.doneColor}}; background: {{x.doneBg}}">{{x.doneLabel}}</button></sc-if>
 <div class="fb-box" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #FDF6EE; border-radius: 28px; padding: 8px 10px 8px 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <strong style="font-size: 16px; margin-inline-end: auto">נחזור עליה?</strong>
@@ -531,11 +532,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}"><button type="button" class="squish" onClick="{{cardPrint}}" style="min-height: 48px; padding: 0 20px; border-radius: 999px; border: none; background: #0B6E73; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">הדפסה</button>
 <a href="{{cardWa}}" target="_blank" rel="noopener" onClick="{{cardShare}}" class="squish" style="min-height: 48px; padding: 0 20px; border-radius: 999px; background: #D8F3EA; color: #23223A; font-size: 16px; font-weight: 800; display: flex; align-items: center; text-decoration: none; box-sizing: border-box; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">שליחה בוואטסאפ</a></sc-if>
 </div>
-<sc-if value="{{noCard}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 16px 22px; font-size: 17px; line-height: 1.6; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">אין עדיין פעילויות בתוכנית של היום. בכרטיס פעילות לחצי ״לתוכנית של היום״.</p></sc-if>
-<sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
+<div class="no-print" role="group" aria-label="מה להכין" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{cardModes}}" as="d" hint-placeholder-count="2"><button type="button" class="squish" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; font-size: 15px; font-weight: 800; color: #23223A; background: {{d.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{d.label}}</button></sc-for></div>
+<sc-if value="{{hasCardDays}}" hint-placeholder-val="{{ false }}"><div class="no-print" role="group" aria-label="איזה יום להציג" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{cardDays}}" as="d" hint-placeholder-count="3"><button type="button" class="squish" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: none; cursor: pointer; font-size: 15px; font-weight: 800; color: #23223A; background: {{d.bg}}; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{d.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{noCard}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 16px 22px; font-size: 17px; line-height: 1.6; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">אין פעילויות בתוכנית ליום הזה. בכרטיס פעילות לחצי ״לתוכנית״ ובחרי יום.</p></sc-if>
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}"><sc-if value="{{cardStaff}}" hint-placeholder-val="{{ true }}">
 <article class="print-card" style="background: #FFFFFF; border-radius: 28px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
 <header style="display: flex; flex-direction: column; gap: 2px"><strong style="font-family: Rubik, Arial, sans-serif; font-size: 22px">פִּטְפּוּט · התוכנית שלי</strong><span style="font-size: 16px; color: #3A3950">{{cardDay}}</span></header>
 <sc-for list="{{cardItems}}" as="c" hint-placeholder-count="2">
+<sc-if value="{{c.hasDayHead}}" hint-placeholder-val="{{ false }}"><strong style="font-family: Rubik, Arial, sans-serif; font-size: 18px; color: #0B6E73; padding-top: 6px">{{c.dayHead}}</strong></sc-if>
 <section class="print-item" style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #E8E1D8; padding-top: 12px">
 <h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 19px; font-weight: 800">{{c.t}}</h2>
 <span style="font-size: 14px; font-weight: 700; color: #0B6E73">{{c.where}}</span>
@@ -546,6 +550,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 </sc-for>
 <p style="margin: 0; font-size: 14px; color: #55546B">אחרי הפעילות, סמני ״ביצענו״ בפִּטְפּוּט, גם אם עבר יום או יומיים.</p>
 </article>
+</sc-if>
+<sc-if value="{{cardPoster}}" hint-placeholder-val="{{ false }}">
+<article class="print-card" style="background: #FFFFFF; border-radius: 28px; padding: 24px 22px; display: flex; flex-direction: column; gap: 18px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 3px solid #FF6B57; padding-bottom: 10px"><strong class="poster-t" style="font-family: Rubik, Arial, sans-serif; font-size: 30px; line-height: 1.2">{{posterTitle}}</strong><img src="img/logo.svg" alt="פִּטְפּוּט" width="56" height="56"></header>
+<sc-for list="{{posterGroups}}" as="g" hint-placeholder-count="2">
+<section class="print-item" style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Rubik, Arial, sans-serif; font-size: 18px; font-weight: 800; color: #0B6E73">{{g.label}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{g.words}}" as="q" hint-placeholder-count="5"><span class="poster-w" style="font-family: Rubik, Arial, sans-serif; font-size: 30px; font-weight: 800; line-height: 1.2; padding: 8px 18px; border-radius: 999px; background: #FFF1C2; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{q.w}}</span></sc-for></div>
+</section>
+</sc-for>
+<p style="margin: 0; font-size: 15px; color: #3A3950">מילים שכדאי שהילדים ישמעו שוב ושוב במרחב. אומרים אותן בהקשר, ומחכים לתגובה.</p>
+</article>
+</sc-if>
 </sc-if>
 </div>
 </sc-if>
@@ -1680,6 +1697,8 @@ var LATE_DAYS = 2;
 function ymd(t) { var d = new Date(t == null ? Date.now() : t); try { return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }); } catch (e) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } }
 function ymdAdd(s, n) { var d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function dayWord(s) { var t = ymd(); if (s === t) return 'היום'; if (s === ymdAdd(t, -1)) return 'אתמול'; if (s === ymdAdd(t, -2)) return 'שלשום'; return 'ביום ' + DAYS[new Date(s + 'T12:00:00Z').getUTCDay()]; }
+function planDays() { var t = ymd(), o = []; for (var i = 0; i <= 6; i++) { var d = ymdAdd(t, i); if (new Date(d + 'T12:00:00Z').getUTCDay() !== 6) o.push(d); } return o; }
+function dayShort(s) { var t = ymd(); if (s === t) return 'היום'; if (s === ymdAdd(t, 1)) return 'מחר'; var dt = new Date(s + 'T12:00:00Z'); return 'יום ' + DAYS[dt.getUTCDay()] + ' ' + dt.getUTCDate() + '.' + (dt.getUTCMonth() + 1); }
 function dayLong(s) { try { return new Date(s + 'T12:00:00Z').toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); } catch (e) { return s; } }
 function rowDay(r) { var d = r.data || {}; return (r.type === 'did' && d.d) ? d.d : ymd(Date.parse(r.t)); }
 // Plan: { key: { d: day planned for, done: day marked done or '' } }, kept on the device. Entries older than the late-marking window are dropped.
@@ -1984,7 +2003,8 @@ class Component extends DCLogic {
     var fb = st.fb || {}, fav = st.fav || {}, used = st.used || {};
     var favKeys = Object.keys(fav);
     var today = ymd(), plan = prunePlan(st.plan), planKeys = Object.keys(plan);
-    var planToday = planKeys.filter(function (k) { return plan[k].d === today; }), planPast = planKeys.filter(function (k) { return plan[k].d < today; });
+    var planToday = planKeys.filter(function (k) { return plan[k].d === today; }), planPast = planKeys.filter(function (k) { return plan[k].d < today; }), planFuture = planKeys.filter(function (k) { return plan[k].d > today; });
+    var futDays = planFuture.map(function (k) { return plan[k].d; }).sort(), cardSel = st.cardD && (st.cardD === 'week' || st.cardD === today || futDays.indexOf(st.cardD) >= 0) ? st.cardD : (planToday.length || !futDays.length ? today : futDays[0]);
     var ready = !!(st.age && st.space);
     var ag = byId(AGES, st.age), sp = byId(SPACES, st.space);
     var sess = st.sess || null, isAdmin = !!(sess && sess.kind === 'admin');
@@ -2027,11 +2047,13 @@ class Component extends DCLogic {
         toggleDone: function () { setDet({ done: !det.done }); },
         detD: recentDays().map(function (dd) { var on = det.dd === dd; return { label: dayWord(dd) + ' (' + DAYS[new Date(dd + 'T12:00:00Z').getUTCDay()] + ')', pressed: String(on), bg: chipBg(on),
           pick: function () { if (on) return; if (det.done) self.log({ type: 'did', age: age, space: space, act: x[0], id: x[5], d: det.dd, done: false }); setDet({ dd: dd }); } }; }),
-        inPlan: !!pe && pe.d === today, planStr: String(!!pe && pe.d === today), planBg: pe && pe.d === today ? '#D8F3EA' : '#FFFFFF',
-        planLabel: pe && pe.d === today ? 'בתוכנית להיום ✓' : 'לתוכנית של היום',
-        togglePlan: function () { var o = prunePlan(self.state.plan); if (o[key] && o[key].d === today) delete o[key]; else o[key] = { d: today, done: '' }; self.up({ plan: o }); },
+        inPlan: !!pe && pe.d >= today, planStr: String(st.planOpen === key), planBg: pe && pe.d >= today ? '#D8F3EA' : '#FFFFFF',
+        planLabel: pe && pe.d >= today ? (pe.d === today ? 'בתוכנית להיום ✓' : 'בתוכנית ל' + dayShort(pe.d) + ' ✓') : 'לתוכנית',
+        togglePlan: function () { self.setState({ planOpen: self.state.planOpen === key ? null : key }); }, planOpen: st.planOpen === key,
+        planDays: planDays().map(function (dd) { var on = !!pe && pe.d === dd; return { label: dayShort(dd), pressed: String(on), bg: on ? '#D8F3EA' : '#FFFFFF', pick: function () { var o = prunePlan(self.state.plan); if (on) delete o[key]; else o[key] = { d: dd, done: (o[key] && o[key].done) || '' }; self.up({ plan: o, planOpen: null }); } }; }),
+        planRemove: function () { var o = prunePlan(self.state.plan); delete o[key]; self.up({ plan: o, planOpen: null }); }, canRemove: !!pe,
         planNote: pe ? [pe.d !== today ? 'תוכנן ל' + dayWord(pe.d).replace(/^ביום/, 'יום') : '', isOrgS && pe.done ? 'ביצענו ' + dayWord(pe.done) : ''].filter(Boolean).join(' · ') : '',
-        hasPlanNote: !!pe && (pe.d !== today || (isOrgS && !!pe.done)),
+        hasPlanNote: !!pe && ((pe.d < today) || (isOrgS && !!pe.done)),
         head: '', hasHead: false,
         detG: GROUPS.map(function (q) { var on = grp === q[0]; return { label: q[1], pressed: String(on), bg: chipBg(on), pick: function () { setGrp(on ? '' : q[0]); } }; }),
         detY: GOALSEEN.map(function (q) { var on = det.y === q[0]; return { label: q[1], pressed: String(on), bg: chipBg(on), pick: function () { setDet({ y: on ? '' : q[0] }); } }; }),
@@ -2070,7 +2092,7 @@ class Component extends DCLogic {
     }
     var cardItems = [];
     if (view === 'saved' || view === 'card') {
-      var seen = {}, hasPlan = planToday.length + planPast.length > 0;
+      var seen = {}, hasPlan = planToday.length + planPast.length + planFuture.length > 0;
       var addGroup = function (keys, head) {
         var first = true;
         keys.forEach(function (key) {
@@ -2080,17 +2102,32 @@ class Component extends DCLogic {
         });
       };
       addGroup(planToday, 'תוכנן להיום');
+      var fDays = {}; planFuture.forEach(function (k) { (fDays[plan[k].d] = fDays[plan[k].d] || []).push(k); });
+      Object.keys(fDays).sort().forEach(function (d) { addGroup(fDays[d], 'תוכנן ל' + dayLong(d)); });
       addGroup(planPast.sort(function (a, b) { return plan[b].d < plan[a].d ? -1 : 1; }), 'מהימים האחרונים: אפשר עוד לסמן מה ביצעתן');
       addGroup(favKeys, 'שמורות');
-      planToday.forEach(function (key) {
+      var cd = cardSel, cKeys = cd === 'week' ? planToday.concat(planFuture).sort(function (a, b) { return plan[a].d < plan[b].d ? -1 : (plan[a].d > plan[b].d ? 1 : 0); }) : planKeys.filter(function (k) { return plan[k].d === cd; }), lastD = '';
+      cKeys.forEach(function (key) {
         var p = key.split('|'); var x = findAct(p[0], p[1], p.slice(2).join('|')); if (!x) return;
         var a = byId(AGES, p[0]), s = byId(SPACES, p[1]);
         cardItems.push({ t: x[0], where: (a ? a.label : '') + ' · ' + (s ? s.label : ''), steps: x[2].map(function (v, j) { return { v: v, n: j + 1 }; }), ph: toV(x[3].slice(0, 2)),
-          og: OG[x[5]] ? (OG_SUBJ[p[0]] || 'הילד') + ' ' + OG[x[5]] : '', hasOg: !!(sess && sess.kind === 'org' && OG[x[5]]), raw: x, age: p[0] });
+          og: OG[x[5]] ? (OG_SUBJ[p[0]] || 'הילד') + ' ' + OG[x[5]] : '', hasOg: !!(sess && sess.kind === 'org' && OG[x[5]]), raw: x, age: p[0], sp: p[1], words: matchWords(x, bankWords(p[0], p[1])), dayHead: cd === 'week' && plan[key].d !== lastD ? dayLong(plan[key].d) : '', hasDayHead: cd === 'week' && plan[key].d !== lastD });
+        lastD = plan[key].d;
       });
     }
-    var cardTxt = cardItems.length ? ['*פִּטְפּוּט · התוכנית ל' + dayLong(today) + '*', ''].concat(cardItems.map(function (c, i) {
-      return (i + 1) + '. *' + c.t + '* (' + c.where + ')\n' + c.steps.map(function (q) { return '   ' + q.v; }).join('\n') + '\n   להגיד: ' + c.ph.map(function (q) { return '״' + q.v + '״'; }).join(' ') + (c.hasOg ? '\n   מה לחפש: ' + c.og : '') + '\n';
+    var cardDayTxt = cardSel === 'week' ? 'השבוע' : dayLong(cardSel);
+    // Words poster: words from the planned activities, grouped by space, for hanging in the room.
+    var pg = {}, pgOrder = [];
+    cardItems.forEach(function (c) {
+      var k = c.age + '|' + c.sp; if (!pg[k]) { pg[k] = { label: c.where, words: [] }; pgOrder.push(k); }
+      var ws = c.words.length ? c.words : (((W[c.age] || {})[c.sp] || {}).n || []).slice(0, 4);
+      ws.forEach(function (w) { if (pg[k].words.indexOf(w) < 0) pg[k].words.push(w); });
+    });
+    var posterGroups = pgOrder.map(function (k) { return { label: pg[k].label, words: pg[k].words.map(function (w) { return { w: w }; }) }; });
+    var posterTxt = posterGroups.length ? ['*פִּטְפּוּט · המילים שלנו ' + (cardSel === 'week' ? 'השבוע' : (cardSel === today ? 'היום' : 'ל' + cardDayTxt)) + '*', ''].concat(posterGroups.map(function (g) { return '*' + g.label + '*\n' + g.words.map(function (q) { return q.w; }).join(' · ') + '\n'; })).concat(['https://pitput.education/']).join('\n') : '';
+    var isPoster = st.cardMode === 'poster';
+    var cardTxt = cardItems.length ? ['*פִּטְפּוּט · התוכנית ל' + cardDayTxt + '*', ''].concat(cardItems.map(function (c, i) {
+      return (c.hasDayHead ? '*' + c.dayHead + '*\n' : '') + (i + 1) + '. *' + c.t + '* (' + c.where + ')\n' + c.steps.map(function (q) { return '   ' + q.v; }).join('\n') + '\n   להגיד: ' + c.ph.map(function (q) { return '״' + q.v + '״'; }).join(' ') + (c.hasOg ? '\n   מה לחפש: ' + c.og : '') + '\n';
     })).concat(['https://pitput.education/']).join('\n') : '';
 
     var groupTip = '';
@@ -2248,12 +2285,16 @@ class Component extends DCLogic {
       vList: vResults || view === 'saved', vResults: vResults, vSaved: view === 'saved',
       showActs: (vResults && tab === 'acts') || (view === 'saved' && acts.length > 0),
       noSaved: view === 'saved' && acts.length === 0,
-      hasPlanToday: planToday.length > 0, planTodayN: planToday.length,
+      hasPlanToday: planToday.length > 0, planClearDisp: planToday.length ? 'inline-block' : 'none', hasPlanAny: planToday.length + planFuture.length > 0, planTodayN: planToday.length,
       goCard: function () { self.nav('card'); },
-      vCard: view === 'card', cardItems: cardItems, hasCard: cardItems.length > 0, noCard: cardItems.length === 0, cardDay: dayLong(today),
-      cardWa: 'https://wa.me/?text=' + encodeURIComponent(cardTxt),
-      cardShare: function () { self.log({ type: 'share', act: 'כרטיס תוכנית' }); },
-      cardPrint: function () { self.log({ type: 'share', act: 'הדפסת כרטיס תוכנית' }); try { window.print(); } catch (e) {} },
+      vCard: view === 'card', cardItems: cardItems, hasCard: cardItems.length > 0, noCard: cardItems.length === 0, cardDay: cardSel === 'week' ? 'השבוע' : dayLong(cardSel),
+      cardDays: [today].concat(planFuture.map(function (k) { return plan[k].d; })).filter(function (d, i, a) { return a.indexOf(d) === i; }).sort().map(function (d) { return [d, dayShort(d)]; }).concat(planFuture.length ? [['week', 'כל השבוע']] : []).map(function (q) { var on = cardSel === q[0]; return { label: q[1], pressed: String(on), bg: on ? '#D8F3EA' : '#FFFFFF', pick: function () { self.setState({ cardD: q[0] }); } }; }),
+      hasCardDays: planFuture.length > 0,
+      cardWa: 'https://wa.me/?text=' + encodeURIComponent(isPoster ? posterTxt : cardTxt),
+      cardStaff: !isPoster, cardPoster: isPoster, posterGroups: posterGroups, posterTitle: 'המילים שלנו ' + (cardSel === 'week' ? 'השבוע' : (cardSel === today ? 'היום' : 'ל' + dayLong(cardSel))),
+      cardModes: [['staff', 'כרטיס לצוות'], ['poster', 'דף מילים לתלייה']].map(function (q) { var on = (st.cardMode || 'staff') === q[0]; return { label: q[1], pressed: String(on), bg: on ? '#D8F3EA' : '#FFFFFF', pick: function () { self.setState({ cardMode: q[0] }); } }; }),
+      cardShare: function () { self.log({ type: 'share', act: isPoster ? 'דף מילים' : 'כרטיס תוכנית' }); },
+      cardPrint: function () { self.log({ type: 'share', act: isPoster ? 'הדפסת דף מילים' : 'הדפסת כרטיס תוכנית' }); try { window.print(); } catch (e) {} },
       planClear: function () { var o = prunePlan(self.state.plan); planToday.forEach(function (k) { delete o[k]; }); self.up({ plan: o }); },
       tabs: tabs,
       acts: acts, total: total, rounds: rounds, roundNo: roundNo, groupTip: groupTip,
