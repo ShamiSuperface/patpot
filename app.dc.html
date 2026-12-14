@@ -560,6 +560,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{g.words}}" as="q" hint-placeholder-count="5"><span class="poster-w" style="font-family: Rubik, Arial, sans-serif; font-size: 30px; font-weight: 800; line-height: 1.2; padding: 8px 18px; border-radius: 999px; background: #FFF1C2; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">{{q.w}}</span></sc-for></div>
 </section>
 </sc-for>
+<sc-if value="{{posterNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; font-weight: 700">לפעילויות שבתוכנית עוד אין מילים לדף. אפשר לראות את המילים של כל מרחב במסך ״מילים למרחב״.</p></sc-if>
 <p style="margin: 0; font-size: 15px; color: #3A3950">מילים שכדאי שהילדים ישמעו שוב ושוב במרחב. אומרים אותן בהקשר, ומחכים לתגובה.</p>
 </article>
 </sc-if>
@@ -2095,8 +2096,9 @@ class Component extends DCLogic {
     // Words poster: words from the planned activities, grouped by space, for hanging in the room.
     var pg = {}, pgOrder = [];
     cardItems.forEach(function (c) {
+      // Shiri 14.12 (option A): an activity with no word from its space list adds nothing to the poster.
+      var ws = c.words; if (!ws.length) return;
       var k = c.age + '|' + c.sp; if (!pg[k]) { pg[k] = { label: c.where, words: [] }; pgOrder.push(k); }
-      var ws = c.words.length ? c.words : (((W[c.age] || {})[c.sp] || {}).n || []).slice(0, 4);
       ws.forEach(function (w) { if (pg[k].words.indexOf(w) < 0) pg[k].words.push(w); });
     });
     var posterGroups = pgOrder.map(function (k) { return { label: pg[k].label, words: pg[k].words.map(function (w) { return { w: w }; }) }; });
@@ -2267,7 +2269,7 @@ class Component extends DCLogic {
       cardDays: [today].concat(planFuture.map(function (k) { return plan[k].d; })).filter(function (d, i, a) { return a.indexOf(d) === i; }).sort().map(function (d) { return [d, dayShort(d)]; }).concat(planFuture.length ? [['week', 'כל השבוע']] : []).map(function (q) { var on = cardSel === q[0]; return { label: q[1], pressed: String(on), bg: on ? '#D8F3EA' : '#FFFFFF', pick: function () { self.setState({ cardD: q[0] }); } }; }),
       hasCardDays: planFuture.length > 0,
       cardWa: 'https://wa.me/?text=' + encodeURIComponent(isPoster ? posterTxt : cardTxt),
-      cardStaff: !isPoster, cardPoster: isPoster, posterGroups: posterGroups, posterTitle: 'המילים שלנו ' + (cardSel === 'week' ? 'השבוע' : (cardSel === today ? 'היום' : 'ל' + dayLong(cardSel))),
+      cardStaff: !isPoster, cardPoster: isPoster, posterGroups: posterGroups, posterNone: posterGroups.length === 0, posterTitle: 'המילים שלנו ' + (cardSel === 'week' ? 'השבוע' : (cardSel === today ? 'היום' : 'ל' + dayLong(cardSel))),
       cardModes: [['staff', 'כרטיס לצוות'], ['poster', 'דף מילים לתלייה']].map(function (q) { var on = (st.cardMode || 'staff') === q[0]; return { label: q[1], pressed: String(on), bg: on ? '#D8F3EA' : '#FFFFFF', pick: function () { self.setState({ cardMode: q[0] }); } }; }),
       cardShare: function () { self.log({ type: 'share', act: isPoster ? 'דף מילים' : 'כרטיס תוכנית' }); },
       cardPrint: function () { self.log({ type: 'share', act: isPoster ? 'הדפסת דף מילים' : 'הדפסת כרטיס תוכנית' }); try { window.print(); } catch (e) {} },
