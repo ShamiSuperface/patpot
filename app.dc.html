@@ -531,6 +531,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0B6E73;outline-offset:3p
 <sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}"><button type="button" class="squish" onClick="{{cardPrint}}" style="min-height: 48px; padding: 0 20px; border-radius: 999px; border: none; background: #0B6E73; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">הדפסה</button>
 <a href="{{cardWa}}" target="_blank" rel="noopener" onClick="{{cardShare}}" class="squish" style="min-height: 48px; padding: 0 20px; border-radius: 999px; background: #D8F3EA; color: #23223A; font-size: 16px; font-weight: 800; display: flex; align-items: center; text-decoration: none; box-sizing: border-box; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">שליחה בוואטסאפ</a></sc-if>
 </div>
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}"><p class="no-print" style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3950">בהדפסה יוצא דף A4 לתלייה, עמוד לכל פעילות, עם אותיות גדולות וקוד לסריקה.</p></sc-if>
 <sc-if value="{{noCard}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 16px 22px; font-size: 17px; line-height: 1.6; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">אין עדיין פעילויות בתוכנית של היום. בכרטיס פעילות לחצי ״לתוכנית של היום״.</p></sc-if>
 <sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
 <article class="print-card" style="background: #FFFFFF; border-radius: 28px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 2px rgba(35,34,58,0.32)">
@@ -2085,7 +2086,7 @@ class Component extends DCLogic {
       planToday.forEach(function (key) {
         var p = key.split('|'); var x = findAct(p[0], p[1], p.slice(2).join('|')); if (!x) return;
         var a = byId(AGES, p[0]), s = byId(SPACES, p[1]);
-        cardItems.push({ t: x[0], where: (a ? a.label : '') + ' · ' + (s ? s.label : ''), steps: x[2].map(function (v, j) { return { v: v, n: j + 1 }; }), ph: toV(x[3].slice(0, 2)),
+        cardItems.push({ t: x[0], sp: p[1], where: (a ? a.label : '') + ' · ' + (s ? s.label : ''), steps: x[2].map(function (v, j) { return { v: v, n: j + 1 }; }), ph: toV(x[3].slice(0, 2)),
           og: OG[x[5]] ? (OG_SUBJ[p[0]] || 'הילד') + ' ' + OG[x[5]] : '', hasOg: !!(sess && sess.kind === 'org' && OG[x[5]]), raw: x, age: p[0] });
       });
     }
@@ -2253,7 +2254,7 @@ class Component extends DCLogic {
       vCard: view === 'card', cardItems: cardItems, hasCard: cardItems.length > 0, noCard: cardItems.length === 0, cardDay: dayLong(today),
       cardWa: 'https://wa.me/?text=' + encodeURIComponent(cardTxt),
       cardShare: function () { self.log({ type: 'share', act: 'כרטיס תוכנית' }); },
-      cardPrint: function () { self.log({ type: 'share', act: 'הדפסת כרטיס תוכנית' }); try { window.print(); } catch (e) {} },
+      cardPrint: function () { self.log({ type: 'share', act: 'הדפסת כרטיס תוכנית' }); try { if (window.pitputHang) window.pitputHang.print(cardItems.map(function (c) { return { t: c.t, sp: c.sp, where: c.where, steps: c.steps.map(function (q) { return q.v; }), ph: c.ph.map(function (q) { return q.v; }) }; }), dayLong(today)); else window.print(); } catch (e) {} },
       planClear: function () { var o = prunePlan(self.state.plan); planToday.forEach(function (k) { delete o[k]; }); self.up({ plan: o }); },
       tabs: tabs,
       acts: acts, total: total, rounds: rounds, roundNo: roundNo, groupTip: groupTip,
