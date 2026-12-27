@@ -2014,7 +2014,7 @@ class Component extends DCLogic {
       var aid = 'act-' + key.replace(/[^A-Za-z0-9_-]/g, '-');
       var setFb = function (v) { var o = Object.assign({}, self.state.fb || {}); o[key] = o[key] === v ? null : v; if (!o[key]) delete o[key]; self.up({ fb: o, keep: key }); self.log({ type: 'fb', age: age, space: space, act: x[0], id: x[5], v: o[key] || 'none' }); };
       var a = byId(AGES, age), s = byId(SPACES, space);
-      var wa = 'היי, מצורפת פעילות שפתית שאנחנו חווים היום בפִּטְפּוּט.\n' + 'המטרה: ' + shareGoal(x[1]) + '\n' + (OG[x[5]] && sess && sess.kind === 'org' ? 'מה לחפש: ' + (OG_SUBJ[age] || 'הילד') + ' ' + OG[x[5]] + '\n' : '') + '\nהנחייה:\n' + x[2].map(function (v, j) { return (j + 1) + '. ' + v; }).join('\n') + '\n\nאפשר להגיד: ' + x[3].map(function (v) { return '״' + v + '״'; }).join(' ') + '\n\nמשך: ' + (DUR[age] || '3-5 דקות') + '.\nאם קשה לילד: ' + (ADAPT[age] || '');
+      var wa = 'היי, מצורפת פעילות שפתית שאנחנו חווים היום בפִּטְפּוּט.\n' + 'המשחק: ' + x[0] + '\n' + 'המטרה: ' + shareGoal(x[1]) + '\n' + (OG[x[5]] && sess && sess.kind === 'org' ? 'מה לחפש: ' + (OG_SUBJ[age] || 'הילד') + ' ' + OG[x[5]] + '\n' : '') + '\nהנחייה:\n' + x[2].map(function (v, j) { return (j + 1) + '. ' + v; }).join('\n') + '\n\nאפשר להגיד: ' + x[3].map(function (v) { return '״' + v + '״'; }).join(' ') + '\n\nמשך: ' + (DUR[age] || '3-5 דקות') + '.\nאם קשה לילד: ' + (ADAPT[age] || '');
       wa += '\n\nאפשר לקבל עוד פעילויות להעשרה שפתית בפִּטְפּוּט > https://pitput.education';
       var mw = matchWords(x, bankWords(age, space));
       var pe = plan[key] || null, defDay = pe && pe.d < today ? pe.d : today;
