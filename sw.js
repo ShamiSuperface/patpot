@@ -1,8 +1,8 @@
 /* פִּטְפּוּט service worker: רשת קודם, מטמון כגיבוי. נתונים (Supabase) לא נשמרים במטמון. */
-var CACHE = 'pitput-v2';
+var CACHE = 'pitput-v3';
 var CORE = ['/', '/index.html', '/app.dc.html', '/manifest.webmanifest', '/fonts/fonts.css', '/img/logo.svg', '/img/mascot.svg',
   '/img/sp-change.svg', '/img/sp-breakfast.svg', '/img/sp-lunch.svg', '/img/sp-art.svg', '/img/sp-socio.svg',
-  '/img/sp-build.svg', '/img/sp-book.svg', '/img/sp-yard.svg', '/img/icons/icon-192.png'];
+  '/img/sp-build.svg', '/img/sp-book.svg', '/img/sp-yard.svg', '/img/icons/icon-192.png', '/hang.js', '/img/qr.svg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
