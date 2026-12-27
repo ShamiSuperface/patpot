@@ -1625,6 +1625,8 @@ var OG = {
   '3-yard-12': 'אומר ״רטוב״ או ״יבש״, או מראה ממה נבנה טוב יותר',
   '3-yard-13': 'אומר מה זז או מצביע עליו, עם הרמז או בלעדיו'
 };
+// מטרה בהודעת השיתוף: "לימוד" רק לפני אוצר מילים, כי "לימוד הבנת הוראות" או "לימוד הילד משלים" לא תקין
+var shareGoal = function (g) { return (/^(מיל(ות|ת|ה|ים)|שמות|אוצר מילים) /.test(g) ? 'לימוד ' : '') + g + (/[.?!]$/.test(g) ? '' : '.'); };
 var OG_SUBJ = { a1: 'התינוק', a2: 'הפעוט', a3: 'הילד' };
 var PREP_T = { prep: 'דורש הכנה מראש', proj: 'פרויקט: מפצלים לכמה מפגשים קצרים' };
 var PREP = { '1-book-03': 'prep', '1-change-08': 'prep', '2-book-05': 'prep', '2-change-09': 'prep', '3-breakfast-02': 'prep', '3-build-12': 'prep', '3-socio-09': 'prep', '3-socio-12': 'prep', '3-art-04': 'proj', '3-build-07': 'proj', '3-build-09': 'proj', '3-socio-01': 'proj', '3-yard-02': 'proj', '3-yard-03': 'proj' };
@@ -2012,8 +2014,8 @@ class Component extends DCLogic {
       var aid = 'act-' + key.replace(/[^A-Za-z0-9_-]/g, '-');
       var setFb = function (v) { var o = Object.assign({}, self.state.fb || {}); o[key] = o[key] === v ? null : v; if (!o[key]) delete o[key]; self.up({ fb: o, keep: key }); self.log({ type: 'fb', age: age, space: space, act: x[0], id: x[5], v: o[key] || 'none' }); };
       var a = byId(AGES, age), s = byId(SPACES, space);
-      var wa = '*' + x[0] + '* · פִּטְפּוּט\n' + 'מטרה: ' + x[1] + '\n' + (OG[x[5]] && sess && sess.kind === 'org' ? 'מה לחפש: ' + (OG_SUBJ[age] || 'הילד') + ' ' + OG[x[5]] + '\n' : '') + '\n' + x[2].map(function (v, j) { return (j + 1) + '. ' + v; }).join('\n') + '\n\nאפשר להגיד: ' + x[3].map(function (v) { return '״' + v + '״'; }).join(' ') + '\n\nמשך: ' + (DUR[age] || '3-5 דקות') + '\nאם קשה לילד: ' + (ADAPT[age] || '');
-      wa += '\n\nעוד פעילויות להעשרה שפתית במעון, בפִּטְפּוּט:\nhttps://pitput.education/';
+      var wa = 'היי, מצורפת פעילות שפתית שאנחנו חווים היום בפִּטְפּוּט.\n' + 'המטרה: ' + shareGoal(x[1]) + '\n' + (OG[x[5]] && sess && sess.kind === 'org' ? 'מה לחפש: ' + (OG_SUBJ[age] || 'הילד') + ' ' + OG[x[5]] + '\n' : '') + '\nהנחייה:\n' + x[2].map(function (v, j) { return (j + 1) + '. ' + v; }).join('\n') + '\n\nאפשר להגיד: ' + x[3].map(function (v) { return '״' + v + '״'; }).join(' ') + '\n\nמשך: ' + (DUR[age] || '3-5 דקות') + '.\nאם קשה לילד: ' + (ADAPT[age] || '');
+      wa += '\n\nאפשר לקבל עוד פעילויות להעשרה שפתית בפִּטְפּוּט > https://pitput.education';
       var mw = matchWords(x, bankWords(age, space));
       var pe = plan[key] || null, defDay = pe && pe.d < today ? pe.d : today;
       var det = Object.assign({ done: !!(pe && pe.done), dd: (pe && pe.done) || defDay, s: {}, m: 0, r: '', y: '' }, (st.det || {})[key] || {});
